@@ -3,6 +3,8 @@
 <p>Open <strong>Mod Menu → Cinematic Zoom Extended → Settings</strong>, or your loader's mod list on Forge and NeoForge.</p>
 <h2 id="settings">Settings</h2>
 <p>Saved in <code>config/cinematiczoom/config.json</code>. Delete it to reset.</p>
+<h3 id="cinematic-zoom-and-regular-zoom">Cinematic Zoom and Regular Zoom</h3>
+<p>Each profile has its own.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -15,27 +17,27 @@
 <tr>
 <td>Starting zoom</td>
 <td><code>3×</code></td>
-<td>Per profile.</td>
+<td></td>
 </tr>
 <tr>
 <td>Black bars height</td>
 <td><code>15%</code></td>
-<td>Cinematic profile, with the <code>Legacy</code> aspect ratio. <code>↑</code> <code>↓</code> adjust it by <code>1%</code>.</td>
+<td>Cinematic only, with the <code>Legacy</code> aspect ratio. <code>↑</code> <code>↓</code> adjust it by <code>1%</code>.</td>
 </tr>
 <tr>
 <td>Zoom in and out duration</td>
 <td><code>240 ms</code></td>
-<td>Per profile.</td>
+<td></td>
 </tr>
 <tr>
 <td>Zoom in and out curve</td>
 <td>Exponential</td>
-<td>Per profile.</td>
+<td></td>
 </tr>
 <tr>
 <td>Hide HUD, crosshair and hands while zooming</td>
 <td>On</td>
-<td>Per profile.</td>
+<td></td>
 </tr>
 <tr>
 <td>Keep vignette</td>
@@ -48,19 +50,41 @@
 <td>Hold the key by default.</td>
 </tr>
 <tr>
-<td>Tick when scrolling</td>
+<td>Target values</td>
+<td>Empty</td>
+<td>See <a href="./use.html#snap-targets">Snap targets</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="general">General</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mouse wheel during zoom</td>
 <td>On</td>
-<td>A soft tick for each wheel step, higher going in and lower going out.</td>
+<td>Changes magnification while zooming.</td>
 </tr>
 <tr>
-<td>Zoom sounds</td>
-<td>On</td>
-<td>The spyglass sounds when a zoom starts and ends.</td>
+<td>Allow ultrawide zoom</td>
+<td>Off</td>
+<td>Allows zooming out to <code>0.5×</code>.</td>
 </tr>
 <tr>
-<td>Screenshot sound</td>
+<td>Spyglass mode</td>
+<td>Off</td>
+<td>Cinematic or Regular makes a spyglass zoom with that profile instead of its scope.</td>
+</tr>
+<tr>
+<td>Zoom stacking</td>
 <td>On</td>
-<td>A click as the bars shut and a softer one as they open.</td>
+<td>A spyglass multiplies with a zoom already on. Off, the spyglass takes over while it's up.</td>
 </tr>
 <tr>
 <td>Show zoom percentage</td>
@@ -77,30 +101,32 @@
 <td>On</td>
 <td>Switches off HUD frame-rate limiters such as Gnetum while a zoom is on screen, so the bars stay smooth.</td>
 </tr>
+</tbody>
+</table></div>
+<h3 id="sound">Sound</h3>
+<div class="table-wrap"><table>
+<thead>
 <tr>
-<td>Spyglass mode</td>
-<td>Off</td>
-<td>Cinematic or Regular makes a spyglass zoom with that profile instead of its scope.</td>
+<th>Setting</th>
+<th>Default</th>
+<th>Notes</th>
 </tr>
+</thead>
+<tbody>
 <tr>
-<td>Zoom stacking</td>
+<td>Tick when scrolling</td>
 <td>On</td>
-<td>A spyglass multiplies with a zoom already on. Off, the spyglass takes over while it's up.</td>
+<td>A soft tick for each wheel step, higher going in and lower going out.</td>
 </tr>
 <tr>
-<td>Mouse wheel during zoom</td>
+<td>Zoom sounds</td>
 <td>On</td>
-<td>Changes magnification while zooming.</td>
+<td>The spyglass sounds when a zoom starts and ends.</td>
 </tr>
 <tr>
-<td>Allow ultrawide zoom</td>
-<td>Off</td>
-<td>Allows zooming out to <code>0.5×</code>.</td>
-</tr>
-<tr>
-<td>Target values</td>
-<td>Empty</td>
-<td>Per profile. See <a href="./use.html#snap-targets">Snap targets</a>.</td>
+<td>Screenshot sound</td>
+<td>On</td>
+<td>A click as the bars shut and a softer one as they open.</td>
 </tr>
 </tbody>
 </table></div>

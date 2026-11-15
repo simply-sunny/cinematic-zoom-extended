@@ -233,7 +233,7 @@ export class Zoom {
 
 // Framing presets for the website preview. Bars are measured per edge.
 export const ASPECT_PRESETS = [
- {label:'Auto',ratio:0}, {label:'2.39:1',ratio:2.39}, {label:'2.35:1',ratio:2.35},
+ {label:'2.39:1',ratio:2.39}, {label:'2.35:1',ratio:2.35},
  {label:'2:1',ratio:2}, {label:'1.85:1',ratio:1.85}, {label:'16:9',ratio:16/9},
  {label:'16:10',ratio:1.6}, {label:'4:3',ratio:4/3}, {label:'1:1',ratio:1}, {label:'Legacy',ratio:null}
 ];

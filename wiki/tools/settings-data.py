@@ -18,7 +18,7 @@ def text(kind, value):
 
 MATH = (SRC / 'common/java/mix/cinematiczoom/ZoomMath.java').read_text()
 defaults = {}
-for kind, rest in re.findall(r'public (float|int|boolean|String|ZoomCurve|BarAnimationMode|FovMode) (.+?);', CONFIG):
+for kind, rest in re.findall(r'public (float|int|boolean|String|ZoomCurve|BarAnimationMode|FovMode|SpyglassZoom) (.+?);', CONFIG):
     for name, value in re.findall(r'(\w+) = ([^,]+)', rest):
         defaults[name] = value.strip().strip('"').rstrip('f')
 
@@ -27,8 +27,10 @@ def enum(name):
     shown = re.findall(r'([A-Z_]+)\("([^"]+)"\)', body)
     if shown:
         return dict(shown)
-    names = re.search(r'enum \w+ \{\s*([A-Z_, ]+);?', body).group(1)
-    return {n.strip(): n.strip() for n in names.split(',') if n.strip()}
+    code = re.sub(r'/\*.*?\*/|//[^\n]*', '', body, flags=re.S)
+    constants = re.search(r'enum \w+ \{(.*?)(?:;|\})', code, re.S).group(1)
+    names = re.findall(r'\b([A-Z][A-Z_]*)\s*(?:\([^)]*\))?\s*(?:,|$)', constants.strip())
+    return {n: n for n in names}
 
 def number(value, whole):
     return str(int(float(value))) if whole else str(float(value))
@@ -59,6 +61,9 @@ for chunk in chunks:
         row.update(kind='toggle', value=value == 'true')
     elif start == 'EnumSelector':
         options = enum(re.match(r'(\w+)\.class', rest).group(1))
+        named = re.search(r'setEnumNameProvider\(v -> Component\.translatable\("([^"]+)" \+', chunk)
+        if named:
+            options = {k: LANG.get(named.group(1) + k.lower(), v) for k, v in options.items()}
         row.update(kind='enum', options=list(options.values()), value=options[value.split('.')[-1]])
     elif start == 'StrList':
         row.update(kind='list')

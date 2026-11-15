@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ASPECT_PRESETS, aspectGeometry } from '../public/assets/view/zoom.js';
 test('preset order matches the installed Prism 1.1.0 configuration',()=>{
- assert.deepEqual(ASPECT_PRESETS.map(p=>p.label),['Auto','2.39:1','2.35:1','2:1','1.85:1','16:9','16:10','4:3','1:1','Legacy']);
+ assert.deepEqual(ASPECT_PRESETS.map(p=>p.label),['2.39:1','2.35:1','2:1','1.85:1','16:9','16:10','4:3','1:1','Legacy']);
 });
 test('wide presets letterbox and narrow presets pillarbox',()=>{
  const wide=aspectGeometry(16/9,{ratio:2.39});
