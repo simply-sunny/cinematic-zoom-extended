@@ -19,6 +19,8 @@ SPRITES = ['hud/hotbar', 'hud/hotbar_selection', 'hud/heart/container', 'hud/hea
 WIDGETS = ['widget/button', 'widget/button_disabled', 'widget/button_highlighted']
 FONT = ['assets/minecraft/font/include/default.json', 'assets/minecraft/textures/font/nonlatin_european.png',
         'assets/minecraft/textures/font/accented.png', 'assets/minecraft/textures/font/ascii.png']
+# The spyglass demo's scope.
+MISC = ['misc/spyglass_scope']
 ITEMS = ['diamond_sword', 'iron_pickaxe', 'bow', 'spyglass', 'apple', 'bread', 'map', 'compass_00']
 
 def version():
@@ -43,7 +45,7 @@ data = JAR.read_bytes()
 if hashlib.sha1(data).hexdigest() != client['sha1']:
     sys.exit(f"{JAR} isn't the {VERSION} client jar Mojang serves")
 cd = central_directory(data)
-paths = [f'assets/minecraft/textures/gui/sprites/{s}.png' for s in SPRITES + WIDGETS] + [f'assets/minecraft/textures/item/{i}.png' for i in ITEMS]
+paths = [f'assets/minecraft/textures/gui/sprites/{s}.png' for s in SPRITES + WIDGETS] + [f'assets/minecraft/textures/item/{i}.png' for i in ITEMS] + [f'assets/minecraft/textures/{m}.png' for m in MISC]
 missing = [p for p in paths + FONT if p not in cd]
 if missing: sys.exit(f'not in the jar: {missing}')
 OUT.parent.mkdir(parents=True, exist_ok=True)
