@@ -41,6 +41,37 @@ Versions 1.1.0 and newer use channel `release` and one version per jar. Fabric j
 | `26.2` | `26.2` |
 | `26.3` | `26.3` |
 
+The uploaded 1.4.0 files and their version IDs:
+
+| JAR | Version ID |
+| --- | --- |
+| `cinematic-zoom-extended-1.20.1-fabric-1.4.0.jar` | `hibmSKWD` |
+| `cinematic-zoom-extended-1.20.1-neoforge-1.4.0.jar` | `UPUVkTa1` |
+| `cinematic-zoom-extended-1.20.1-forge-1.4.0.jar` | `W1dxCede` |
+| `cinematic-zoom-extended-1.21.1-fabric-1.4.0.jar` | `2vjKZIl1` |
+| `cinematic-zoom-extended-1.21.1-neoforge-1.4.0.jar` | `eQRWEMIV` |
+| `cinematic-zoom-extended-1.21.1-forge-1.4.0.jar` | `6glgis95` |
+| `cinematic-zoom-extended-1.21.2-1.21.4-fabric-1.4.0.jar` | `q6PY7uAm` |
+| `cinematic-zoom-extended-1.21.2-neoforge-1.4.0.jar` | `qirrNSik` |
+| `cinematic-zoom-extended-1.21.5-1.21.6-fabric-1.4.0.jar` | `EOoVYZYW` |
+| `cinematic-zoom-extended-1.21.5-neoforge-1.4.0.jar` | `ycgzvFDb` |
+| `cinematic-zoom-extended-1.21.5-forge-1.4.0.jar` | `qKfWT0Mr` |
+| `cinematic-zoom-extended-1.21.7-1.21.8-fabric-1.4.0.jar` | `pLi0lgP9` |
+| `cinematic-zoom-extended-1.21.7-neoforge-1.4.0.jar` | `mZFzlQdR` |
+| `cinematic-zoom-extended-1.21.7-forge-1.4.0.jar` | `6M1ZSuBR` |
+| `cinematic-zoom-extended-1.21.9-1.21.11-fabric-1.4.0.jar` | `TIJFwuuR` |
+| `cinematic-zoom-extended-1.21.11-neoforge-1.4.0.jar` | `sCRvbdq4` |
+| `cinematic-zoom-extended-1.21.11-forge-1.4.0.jar` | `71csrTCc` |
+| `cinematic-zoom-extended-26.1-fabric-1.4.0.jar` | `esJ0geGY` |
+| `cinematic-zoom-extended-26.1-neoforge-1.4.0.jar` | `r1dGFGHP` |
+| `cinematic-zoom-extended-26.1-forge-1.4.0.jar` | `XwKLdC8r` |
+| `cinematic-zoom-extended-26.2-fabric-1.4.0.jar` | `ROCcr27H` |
+| `cinematic-zoom-extended-26.2-neoforge-1.4.0.jar` | `eyKsbEAY` |
+| `cinematic-zoom-extended-26.2-forge-1.4.0.jar` | `GsZeUATx` |
+| `cinematic-zoom-extended-26.3-fabric-1.4.0.jar` | `gc2hdCjz` |
+| `cinematic-zoom-extended-26.3-neoforge-1.4.0.jar` | `UYuc8tPp` |
+| `cinematic-zoom-extended-26.3-forge-1.4.0.jar` | `Nl651UFG` |
+
 The uploaded 1.3.0 files and their version IDs:
 
 | JAR | Version ID |

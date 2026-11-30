@@ -38,6 +38,37 @@ The published 1.0.0 files retain these filenames. File IDs are not recorded in t
 
 1.1.0 and newer use `cinematic-zoom-extended-<jar>-<loader>-<version>.jar`, one file per jar. Fabric jars carry the Quilt tag and the same Minecraft versions as the table in `MODRINTH.md`. Forge and NeoForge jars carry their exact Minecraft version. The upload script reads the version and prefix from `gradle.properties` and the notes from `CHANGELOG.md`. Bump `mod_version` and add release notes before publishing changed jars.
 
+The uploaded 1.4.0 files and their file IDs:
+
+| JAR | File ID |
+| --- | --- |
+| `cinematic-zoom-extended-1.20.1-fabric-1.4.0.jar` | `9940317` |
+| `cinematic-zoom-extended-1.20.1-neoforge-1.4.0.jar` | `9940318` |
+| `cinematic-zoom-extended-1.20.1-forge-1.4.0.jar` | `9940319` |
+| `cinematic-zoom-extended-1.21.1-fabric-1.4.0.jar` | `9940320` |
+| `cinematic-zoom-extended-1.21.1-neoforge-1.4.0.jar` | `9940321` |
+| `cinematic-zoom-extended-1.21.1-forge-1.4.0.jar` | `9940322` |
+| `cinematic-zoom-extended-1.21.2-1.21.4-fabric-1.4.0.jar` | `9940323` |
+| `cinematic-zoom-extended-1.21.2-neoforge-1.4.0.jar` | `9940324` |
+| `cinematic-zoom-extended-1.21.5-1.21.6-fabric-1.4.0.jar` | `9940325` |
+| `cinematic-zoom-extended-1.21.5-neoforge-1.4.0.jar` | `9940326` |
+| `cinematic-zoom-extended-1.21.5-forge-1.4.0.jar` | `9940327` |
+| `cinematic-zoom-extended-1.21.7-1.21.8-fabric-1.4.0.jar` | `9940328` |
+| `cinematic-zoom-extended-1.21.7-neoforge-1.4.0.jar` | `9940329` |
+| `cinematic-zoom-extended-1.21.7-forge-1.4.0.jar` | `9940330` |
+| `cinematic-zoom-extended-1.21.9-1.21.11-fabric-1.4.0.jar` | `9940331` |
+| `cinematic-zoom-extended-1.21.11-neoforge-1.4.0.jar` | `9940332` |
+| `cinematic-zoom-extended-1.21.11-forge-1.4.0.jar` | `9940333` |
+| `cinematic-zoom-extended-26.1-fabric-1.4.0.jar` | `9940334` |
+| `cinematic-zoom-extended-26.1-neoforge-1.4.0.jar` | `9940335` |
+| `cinematic-zoom-extended-26.1-forge-1.4.0.jar` | `9940336` |
+| `cinematic-zoom-extended-26.2-fabric-1.4.0.jar` | `9940337` |
+| `cinematic-zoom-extended-26.2-neoforge-1.4.0.jar` | `9940338` |
+| `cinematic-zoom-extended-26.2-forge-1.4.0.jar` | `9940339` |
+| `cinematic-zoom-extended-26.3-fabric-1.4.0.jar` | `9940340` |
+| `cinematic-zoom-extended-26.3-neoforge-1.4.0.jar` | `9940341` |
+| `cinematic-zoom-extended-26.3-forge-1.4.0.jar` | `9940342` |
+
 The uploaded 1.3.0 files and their file IDs:
 
 | JAR | File ID |
