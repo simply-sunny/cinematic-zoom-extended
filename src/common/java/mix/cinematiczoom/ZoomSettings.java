@@ -74,7 +74,9 @@ public final class ZoomSettings {
             ZoomConfig probe = ZoomConfig.INSTANCE.copy();
             write(field, probe, value);
             probe.clamp();
-            if (!Objects.equals(read(field, probe), value)) {
+            Object clamped = read(field, probe);
+            boolean same = value instanceof Float f && clamped instanceof Float c ? Math.abs(c - f) <= 1e-4f * Math.max(1f, Math.abs(f)) : Objects.equals(clamped, value);
+            if (!same) {
                 Object low = bound(field, true), high = bound(field, false);
                 return Objects.equals(high, huge(field)) ? Msg.error(field.getName(), "at_least", show(low))
                         : Msg.error(field.getName(), "out_of_range", show(low), show(high));

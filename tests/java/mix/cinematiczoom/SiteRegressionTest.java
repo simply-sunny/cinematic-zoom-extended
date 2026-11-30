@@ -39,6 +39,8 @@ public final class SiteRegressionTest {
         check(ZoomSettings.set("cinematicZoomInMs", "-5").key().equals("at_least"), "lower bound only");
         check(ZoomSettings.set("cinematicZoomInMs", "1.5").key().equals("expected_integer"), "integer");
         check(ZoomSettings.set("cinematicStartingZoom", "5").args()[1].equals("5"), "shown without .0");
+        ZoomSettings.Msg top = ZoomSettings.set("cinematicStartingZoom", "500");
+        check(!top.error() && top.args()[1].equals("500"), "the top of the range is accepted, got " + top.key());
         check(ZoomSettings.set("aspectRatio", "banana").key().equals("invalid"), "bad aspect ratio");
         check(!ZoomSettings.names().contains("disabledServers") && !ZoomSettings.names().contains("configVersion"), "hidden");
         check(ZoomSettings.values("zoomSounds").equals(List.of("true", "false", "default")), "boolean suggestions");
