@@ -2,6 +2,7 @@ package mix.cinematiczoom;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -73,7 +74,12 @@ public final class CinematicZoomClient implements ClientModInitializer {
         ZoomConfig.INSTANCE.load();
         getKeyMappings();
 
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ZoomManager.reset(client));
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> ZoomCommands.noteSite(client));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            ZoomManager.reset(client);
+            ZoomSite.leave();
+        });
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> ZoomCommands.register(dispatcher));
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
             ZoomManager.reset(client);
             ZoomConfig.INSTANCE.save();

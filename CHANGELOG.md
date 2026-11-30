@@ -4,6 +4,11 @@ All notable changes to Cinematic Zoom Extended are documented here. This project
 
 ## [Unreleased]
 
+### Added
+
+- `/cze off` turns the mod off on the server or singleplayer world you're in, and `/cze on` turns it back on. A server entry covers its subdomains. Fabric 26.1 and later.
+- `/cze <setting> [value]` reads or changes any setting from chat, with tab completion. `default` restores a setting's default. Fabric 26.1 and later.
+
 ## [1.3.0] - 2026-11-13
 
 ### Added
