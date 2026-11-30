@@ -159,8 +159,7 @@ public final class ZoomController {
         return true;
     }
 
-    /** The magnification as a percentage, such as 300% at 3x. */
-    public String readoutText() { return Math.round(held * 100) + "%"; }
+    public String readoutText() { return ZoomMath.readout(held); }
 
     /** Opacity of the readout from 0 to 255: shown for 1.5 s after a change, then faded over 0.5 s. */
     public int readoutAlpha() {

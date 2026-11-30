@@ -54,7 +54,7 @@ New builds use `cinematic-zoom-extended-<jar>-<loader>-<version>.jar`. The publi
 All keys are rebindable under **Options → Controls → Key Binds → Cinematic Zoom**.
 
 - Hold the zoom key to zoom in. Release it to return. Enable **Toggle zoom** to press once to turn it on and once to turn it off.
-- Use the mouse wheel while zooming to change magnification. Each step ticks, higher going in and lower going out, and the magnification shows above the hotbar.
+- Use the mouse wheel while zooming to change magnification. Each step ticks, higher going in and lower going out, and the magnification, such as `3×`, shows briefly.
 - Take a screenshot and black bars snap shut and open, like a camera shutter. The saved screenshot doesn't include them.
 - With **Ultra-wide zoom** enabled, scroll back past 1× to reach 0.5×.
 - Zoom and overlays are disabled while a GUI screen is open.
@@ -77,7 +77,7 @@ Open **Mod Menu → Cinematic Zoom Extended → Settings**. Every setting is the
 | Tick when scrolling | On | A soft tick for each wheel step, higher going in and lower going out. |
 | Zoom sounds | On | The spyglass sounds when a zoom starts and ends. |
 | Screenshot sound | On | A click as the bars shut and a softer one as they open. |
-| Show zoom percentage | On | Shows the magnification above the hotbar when a zoom starts or you scroll. |
+| Show zoom level | On | Shows the magnification, such as `3×`, when a zoom starts or you scroll. It sits in the bottom bar during a cinematic zoom. |
 | Screenshot shutter | On | Black bars snap shut and open on each screenshot. |
 | Full frame rate HUD while zooming | On | Switches off HUD frame-rate limiters such as Gnetum while a zoom is on screen, so the bars stay smooth. |
 | Spyglass mode | Off | Cinematic or Regular makes a spyglass zoom with that profile instead of its scope. |
