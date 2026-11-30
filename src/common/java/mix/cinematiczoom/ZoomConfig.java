@@ -60,7 +60,7 @@ public final class ZoomConfig {
     public boolean zoomStacking = true;
     public boolean cinematicVignette = true;
     public boolean regularVignette = false;
-    public boolean showZoomPercentage = true;
+    public boolean cinematicShowZoomLevel = true;
     public boolean regularShowZoomLevel = true;
     public String readoutFormat = "{zoom}x";
     public boolean screenshotShutter = true;
@@ -223,7 +223,8 @@ public final class ZoomConfig {
                         loaded.cinematicHideCrosshair = loaded.cinematicHideHud;
                     }
                 }
-                if (json.has("showZoomPercentage") && !json.has("regularShowZoomLevel")) loaded.regularShowZoomLevel = loaded.showZoomPercentage;
+                if (json.has("showZoomPercentage") && !json.has("cinematicShowZoomLevel")) loaded.cinematicShowZoomLevel = json.get("showZoomPercentage").getAsBoolean();
+                if (json.has("showZoomPercentage") && !json.has("regularShowZoomLevel")) loaded.regularShowZoomLevel = loaded.cinematicShowZoomLevel;
                 if (json.has("regularHideHud") && !json.has("regularHideCrosshair")) {
                     loaded.regularHideCrosshair = loaded.regularHideHud;
                 }

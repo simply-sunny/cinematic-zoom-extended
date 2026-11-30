@@ -113,9 +113,9 @@ public final class ModMenuIntegration implements ModMenuApi {
             );
 
             cinematicCat.addEntry(
-                eb.startBooleanToggle(Component.translatable("cinematiczoom.option.show_zoom_percentage"), cfg.showZoomPercentage)
+                eb.startBooleanToggle(Component.translatable("cinematiczoom.option.show_zoom_percentage"), cfg.cinematicShowZoomLevel)
                   .setTooltip(Component.translatable("cinematiczoom.option.show_zoom_percentage.tooltip"))
-                  .setSaveConsumer(v -> cfg.showZoomPercentage = v)
+                  .setSaveConsumer(v -> cfg.cinematicShowZoomLevel = v)
                   .build()
             );
 

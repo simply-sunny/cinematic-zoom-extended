@@ -340,6 +340,14 @@ public final class ZoomRegressionTest {
             load("{\"spyglassZoom\":\"BOGUS\"}");
             require(CFG.spyglassZoom == SpyglassZoom.OFF, "bad spyglass value was not reset");
         });
+        run("a 1.3 zoom percentage setting carries over to both zooms", () -> {
+            freshConfigDir();
+            load("{\"showZoomPercentage\":false}");
+            require(!CFG.cinematicShowZoomLevel && !CFG.regularShowZoomLevel, "the old setting was lost");
+            load("{\"showZoomPercentage\":false,\"cinematicShowZoomLevel\":true,\"regularShowZoomLevel\":true}");
+            require(CFG.cinematicShowZoomLevel && CFG.regularShowZoomLevel, "the old name overrode the new ones");
+            CFG.cinematicShowZoomLevel = true; CFG.regularShowZoomLevel = true;
+        });
         run("discrete wheel steps forward and back", () -> {
             CFG.discreteScroll = true;
             regular.down = true;

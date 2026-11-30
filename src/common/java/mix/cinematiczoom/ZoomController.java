@@ -166,7 +166,7 @@ public final class ZoomController {
     /** Opacity of the readout from 0 to 255: shown for 1.5 s after a change, then faded over 0.5 s. */
     public int readoutAlpha() {
         ZoomConfig cfg = ZoomConfig.INSTANCE;
-        if (!activeMode.isActive() || !(activeMode == ZoomMode.REGULAR ? cfg.regularShowZoomLevel : cfg.showZoomPercentage)) return 0;
+        if (!activeMode.isActive() || !(activeMode == ZoomMode.REGULAR ? cfg.regularShowZoomLevel : cfg.cinematicShowZoomLevel)) return 0;
         long elapsed = clock.getAsLong() - readoutShownAt;
         if (elapsed < READOUT_SHOW_NANOS) return 255;
         if (elapsed >= READOUT_SHOW_NANOS + READOUT_FADE_NANOS) return 0;
