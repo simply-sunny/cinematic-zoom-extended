@@ -118,6 +118,18 @@ WI Zoom and Logical Zoom keep no config file. An existing config is never overwr
 
 Extended replaces the original `cinematiczoom-*.jar`. Remove that jar and install the Extended one. Extended has a new mod ID, and moves an old `config/cinematiczoom.json` into its own folder, so leave it in place. These legacy keys migrate on first launch: `startingZoom`, `baseZoomMultiplier`, `barsPercent`, `smoothMs`, `hideHudDuringZoom`, `enableCinematicCamera`, `toggleMode`, `minZoomMultiplier`. To start fresh, delete the file and relaunch.
 
+## Commands
+
+Commands run on your client, so they work on any server. Fabric 26.1 and later.
+
+| Command | Does |
+| --- | --- |
+| `/cze` | Shows whether the mod is on here, and where it's off |
+| `/cze off` | Turns the mod off on this server (and its subdomains) or singleplayer world |
+| `/cze on` | Turns it back on here |
+| `/cze <setting>` | Shows a setting and its default |
+| `/cze <setting> <value>` | Changes a setting. `default` restores the default |
+
 ## Develop
 
 See [multi-loader development](docs/DEVELOPMENT.md) for native builds, pinned dependencies, and real-client tests.

@@ -25,7 +25,7 @@ public final class ZoomManager {
 
     public static void tick(Minecraft client, KeyMapping cinematicKey, KeyMapping regularKey,
                             KeyMapping increaseBarsKey, KeyMapping decreaseBarsKey, KeyMapping previousAspect, KeyMapping nextAspect) {
-        boolean inWorld = client.level != null && client.player != null;
+        boolean inWorld = client.level != null && client.player != null && !ZoomSite.isOff();
         boolean canInteract = inWorld
                 && client.gui.screen() == null
                 && client.isWindowActive();
