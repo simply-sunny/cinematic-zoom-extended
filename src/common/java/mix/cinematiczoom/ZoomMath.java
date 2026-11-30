@@ -18,4 +18,10 @@ public final class ZoomMath {
         return mode == FovMode.LEGACY ? fov / base
                 : Math.tan(Math.toRadians(fov)/2) / Math.tan(Math.toRadians(base)/2);
     }
+
+    public static String readout(double magnification, String format) {
+        if (format.contains("%")) return format.replace("{zoom}", Long.toString(Math.round(magnification * 100)));
+        double shown = magnification >= 9.95 ? Math.round(magnification) : Math.round(magnification * 10) / 10.0;
+        return format.replace("{zoom}", shown == Math.rint(shown) ? Long.toString(Math.round(shown)) : Double.toString(shown));
+    }
 }

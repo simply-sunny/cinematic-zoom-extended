@@ -10,6 +10,11 @@ public record BarGeometry(double left, double right, double top, double bottom) 
         return new BarGeometry(left+(other.left-left)*t, right+(other.right-right)*t,
                 top+(other.top-top)*t, bottom+(other.bottom-bottom)*t);
     }
+    public static int readoutY(double bottomBarPx, int screenHeight, int fontHeight, int fallbackY) {
+        double inBar = screenHeight - (bottomBarPx + fontHeight) / 2.0;
+        double fit = ZoomMath.finiteClamp((bottomBarPx - fontHeight) / (fontHeight * 0.75), 0, 1, 0);
+        return (int) Math.round(fallbackY + (inBar - fallbackY) * fit);
+    }
     public boolean visible() { return left>0 || right>0 || top>0 || bottom>0; }
     /** Round outward and draw side bars only inside the remaining center to avoid alpha overlap. */
     public void draw(int width, int height, int color, RectangleConsumer renderer) {

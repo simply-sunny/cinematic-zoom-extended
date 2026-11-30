@@ -203,7 +203,8 @@ public final class ZoomManager {
         int height = context.getScaledWindowHeight();
         var window = MinecraftClient.getInstance().getWindow();
         int color = Math.round(ZoomConfig.INSTANCE.barOpacity * 255) << 24;
-        ZOOM.barGeometry(window.getFramebufferWidth(), window.getFramebufferHeight()).draw(width, height, color, context::fill);
+        BarGeometry bars = ZOOM.barGeometry(window.getFramebufferWidth(), window.getFramebufferHeight());
+        bars.draw(width, height, color, context::fill);
         int shutter = (int) Math.round(height * ScreenshotShutter.coverage(System.nanoTime()));
         if (shutter > 0) {
             context.fill(0, 0, width, shutter, 0xFF000000);
@@ -211,6 +212,6 @@ public final class ZoomManager {
         }
         int alpha = ZOOM.readoutAlpha();
         // Text drawn nearly transparent comes out opaque on older versions, so skip the faint end.
-        if (alpha > 8) context.drawCenteredTextWithShadow(MinecraftClient.getInstance().textRenderer, ZOOM.readoutText(), width / 2, height - 68, (alpha << 24) | 0xFFFFFF);
+        if (alpha > 8) context.drawCenteredTextWithShadow(MinecraftClient.getInstance().textRenderer, ZOOM.readoutText(), width / 2, BarGeometry.readoutY(ZOOM.readoutBarBottom() * height, height, 9, height - 68), (alpha << 24) | 0xFFFFFF);
     }
 }

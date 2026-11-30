@@ -109,6 +109,13 @@ public final class ZoomSettingsScreen {
             );
 
             cinematicCat.addEntry(
+                eb.startBooleanToggle(Component.translatable("cinematiczoom.option.show_zoom_percentage"), cfg.showZoomPercentage)
+                  .setTooltip(Component.translatable("cinematiczoom.option.show_zoom_percentage.tooltip"))
+                  .setSaveConsumer(v -> cfg.showZoomPercentage = v)
+                  .build()
+            );
+
+            cinematicCat.addEntry(
                 eb.startBooleanToggle(Component.translatable("cinematiczoom.option.hide_hud"), cfg.cinematicHideHud)
                   .setTooltip(Component.translatable("cinematiczoom.option.hide_hud.tooltip"))
                   .setSaveConsumer(v -> cfg.cinematicHideHud = v)
@@ -213,6 +220,13 @@ public final class ZoomSettingsScreen {
             );
 
             regularCat.addEntry(
+                eb.startBooleanToggle(Component.translatable("cinematiczoom.option.show_zoom_percentage"), cfg.regularShowZoomLevel)
+                  .setTooltip(Component.translatable("cinematiczoom.option.regular_show_zoom_level.tooltip"))
+                  .setSaveConsumer(v -> cfg.regularShowZoomLevel = v)
+                  .build()
+            );
+
+            regularCat.addEntry(
                 eb.startBooleanToggle(Component.translatable("cinematiczoom.option.hide_hud"), cfg.regularHideHud)
                   .setTooltip(Component.translatable("cinematiczoom.option.hide_hud.tooltip"))
                   .setSaveConsumer(v -> cfg.regularHideHud = v)
@@ -309,9 +323,10 @@ public final class ZoomSettingsScreen {
             );
 
             generalCat.addEntry(
-                eb.startBooleanToggle(Component.translatable("cinematiczoom.option.show_zoom_percentage"), cfg.showZoomPercentage)
-                  .setTooltip(Component.translatable("cinematiczoom.option.show_zoom_percentage.tooltip"))
-                  .setSaveConsumer(v -> cfg.showZoomPercentage = v)
+                eb.startStrField(Component.translatable("cinematiczoom.option.readout_format"), cfg.readoutFormat)
+                  .setDefaultValue("{zoom}x")
+                  .setTooltip(Component.translatable("cinematiczoom.option.readout_format.tooltip"))
+                  .setSaveConsumer(v -> cfg.readoutFormat = v)
                   .build()
             );
 

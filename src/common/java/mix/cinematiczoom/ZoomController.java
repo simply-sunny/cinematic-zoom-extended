@@ -159,12 +159,14 @@ public final class ZoomController {
         return true;
     }
 
-    /** The magnification as a percentage, such as 300% at 3x. */
-    public String readoutText() { return Math.round(held * 100) + "%"; }
+    public double readoutBarBottom() { return barTarget().bottom(); }
+
+    public String readoutText() { return ZoomMath.readout(held, ZoomConfig.INSTANCE.readoutFormat); }
 
     /** Opacity of the readout from 0 to 255: shown for 1.5 s after a change, then faded over 0.5 s. */
     public int readoutAlpha() {
-        if (!ZoomConfig.INSTANCE.showZoomPercentage || !activeMode.isActive()) return 0;
+        ZoomConfig cfg = ZoomConfig.INSTANCE;
+        if (!activeMode.isActive() || !(activeMode == ZoomMode.REGULAR ? cfg.regularShowZoomLevel : cfg.showZoomPercentage)) return 0;
         long elapsed = clock.getAsLong() - readoutShownAt;
         if (elapsed < READOUT_SHOW_NANOS) return 255;
         if (elapsed >= READOUT_SHOW_NANOS + READOUT_FADE_NANOS) return 0;

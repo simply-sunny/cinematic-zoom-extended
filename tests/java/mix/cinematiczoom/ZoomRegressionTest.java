@@ -287,13 +287,13 @@ public final class ZoomRegressionTest {
             near(seen[3], 1, 0.0001);
             require(pose.depth == 0, "left the pose pushed");
         });
-        run("zoom percentage draws above the hotbar", () -> {
+        run("zoom level draws above the hotbar", () -> {
             regular.down = true;
             tick();
             var graphics = new net.minecraft.client.gui.GuiGraphicsExtractor();
             ZoomManager.renderBars(graphics);
-            require(graphics.texts.equals(java.util.List.of("300%")), "expected 300%, drew " + graphics.texts);
-            CFG.showZoomPercentage = false;
+            require(graphics.texts.equals(java.util.List.of("3x")), "expected 3x, drew " + graphics.texts);
+            CFG.regularShowZoomLevel = false;
             graphics = new net.minecraft.client.gui.GuiGraphicsExtractor();
             ZoomManager.renderBars(graphics);
             require(graphics.texts.isEmpty(), "zoom percentage drew with the setting off");
