@@ -877,6 +877,7 @@ public final class ZoomRegressionTest {
         }
         System.out.println(checks + " regression checks passed");
         FeatureRegressionTest.main(args);
+        SiteRegressionTest.main(args);
     }
 
     private static void disabledToggle(boolean regularMode) {

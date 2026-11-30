@@ -64,6 +64,8 @@ public final class ZoomConfig {
     public boolean screenshotShutter = true;
     public boolean overrideHudFrameLimiters = true;
     public boolean logarithmicScroll = true;
+    public java.util.List<String> disabledServers = new java.util.ArrayList<>();
+    public java.util.List<String> disabledWorlds = new java.util.ArrayList<>();
     private transient JsonObject originalJson = new JsonObject();
     private transient boolean saveAllowed = true;
 
@@ -297,6 +299,8 @@ public final class ZoomConfig {
         if (barSwitchMode == null) barSwitchMode = BarAnimationMode.SMOOTH;
         if (fovMode == null) fovMode = FovMode.ACCURATE;
         if (spyglassZoom == null) spyglassZoom = SpyglassZoom.OFF;
+        disabledServers = disabledServers == null ? new java.util.ArrayList<>() : new java.util.ArrayList<>(disabledServers.stream().filter(java.util.Objects::nonNull).toList());
+        disabledWorlds = disabledWorlds == null ? new java.util.ArrayList<>() : new java.util.ArrayList<>(disabledWorlds.stream().filter(java.util.Objects::nonNull).toList());
         barEnterMs = Math.max(0, Math.min(60000, barEnterMs));
         barExitMs = Math.max(0, Math.min(60000, barExitMs));
         barSwitchMs = Math.max(0, Math.min(60000, barSwitchMs));
@@ -334,6 +338,15 @@ public final class ZoomConfig {
         discreteScrollStep = Math.max(0.1f, Math.min(5.0f, discreteScrollStep));
         wheelStep = Math.max(0.01f, Math.min(0.25f, wheelStep));
         barAdjustStep = Math.max(0.1f, Math.min(10.0f, barAdjustStep));
+    }
+
+    public ZoomConfig copy() {
+        ZoomConfig copy = new ZoomConfig();
+        copy.copyFrom(this);
+        copy.aspectProfiles = new java.util.ArrayList<>(aspectProfiles);
+        copy.disabledServers = new java.util.ArrayList<>(disabledServers);
+        copy.disabledWorlds = new java.util.ArrayList<>(disabledWorlds);
+        return copy;
     }
 
     private void copyFrom(ZoomConfig other) {
