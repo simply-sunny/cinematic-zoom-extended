@@ -104,5 +104,18 @@
   "cinematiczoom.command.list": "off on: %s",
   "cinematiczoom.command.list_empty": "off on: nowhere",
   "cinematiczoom.command.turned_off": "cze: off on %s",
-  "cinematiczoom.command.turned_on": "cze: on for %s"
+  "cinematiczoom.command.turned_on": "cze: on for %s",
+  "cinematiczoom.config.section.while_zooming": "While zooming",
+  "cinematiczoom.config.section.animation": "Animation",
+  "cinematiczoom.config.section.bar_keys": "Bar size keys",
+  "cinematiczoom.config.section.targets": "Zoom targets",
+  "cinematiczoom.config.section.wheel": "Mouse wheel",
+  "cinematiczoom.config.section.sound": "Sound",
+  "cinematiczoom.config.section.turned_off": "Turned off on",
+  "cinematiczoom.config.section.advanced": "Advanced",
+  "cinematiczoom.config.section.bar_animation": "Bar animation",
+  "cinematiczoom.option.disabled_servers": "Servers",
+  "cinematiczoom.option.disabled_servers.tooltip": "The mod is off on these servers and their subdomains. /cze off adds the one you're on.",
+  "cinematiczoom.option.disabled_worlds": "Worlds",
+  "cinematiczoom.option.disabled_worlds.tooltip": "The mod is off in these singleplayer worlds, by folder name. /cze off adds the one you're in."
 }
