@@ -1,4 +1,20 @@
 <h1>Changelog</h1>
+<h2 id="140-2026-11-30">[1.4.0] - 2026-11-30</h2>
+<h3>Added</h3>
+<ul>
+<li><code>/cze off</code> turns the mod off on the server or singleplayer world you're in, and <code>/cze on</code> turns it back on. A server entry covers its subdomains. Fabric 26.1 and later.</li>
+<li><code>/cze &lt;setting&gt; [value]</code> reads or changes any setting from chat, with tab completion. <code>default</code> restores a setting's default. Fabric 26.1 and later.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The zoom readout shows the zoom level, such as 3x or 8.9x, instead of a percentage. "Zoom level format" changes how it reads: <code>{zoom}x</code>, <code>x{zoom}</code> or <code>{zoom}%</code>. The setting to show it is now "Show zoom level".</li>
+<li>The zoom readout sits in the bottom bar during a cinematic zoom and follows it as it moves. It goes back above the hotbar when there's no bar.</li>
+<li>"Show zoom level" is set separately for cinematic and regular zoom, in their own tabs. A setting saved by 1.3 applies to both.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Forge 26.2 and 26.3: a zoom that hides the HUD hides the hotbar and the rest of the HUD, the way F1 does. The hotbar stayed on screen before.</li>
+</ul>
 <h2 id="130-2026-11-13">[1.3.0] - 2026-11-13</h2>
 <h3>Added</h3>
 <ul>
