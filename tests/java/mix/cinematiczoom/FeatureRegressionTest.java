@@ -67,7 +67,9 @@ public final class FeatureRegressionTest {
         CFG.mouseWheelEnabled=false; check(!zoom.wheelZooms() && !zoom.onWheel(1),"scroll zoom off leaves the wheel free"); CFG.mouseWheelEnabled=true;
         zoom.reset(); check(!zoom.wheelZooms(),"the wheel is free with no zoom");
         defaults(); CFG.cinematicZoomInMs=1000; CFG.barEnterMs=200;
-        zoom.reset(); zoom.update(ZoomMode.CINEMATIC); clock.addAndGet(200_000_000); zoom.updateFrame();
+        zoom.reset(); zoom.update(ZoomMode.CINEMATIC); clock.addAndGet(50_000_000); zoom.updateFrame();
+        check(zoom.barGeometry(1920,1080).bottom()<cinema.bottom(),"bars still opening"); near(zoom.readoutBarBottom(),cinema.bottom());
+        clock.addAndGet(150_000_000); zoom.updateFrame();
         near(zoom.barGeometry(1920,1080).top(),cinema.top()); check(zoom.magnification()<3,"bars finish independently");
         double mag=zoom.magnification();
         CFG.aspectRatio="4:3"; zoom.barGeometry(1920,1080); near(zoom.magnification(),mag);
@@ -81,8 +83,11 @@ public final class FeatureRegressionTest {
         CFG.discreteScroll=true; zoom.onWheel(1); check(zoom.readoutText().equals("4x") && zoom.readoutAlpha()==255,"readout shows on scroll");
         clock.addAndGet(3_000_000_000L); CFG.regularStartingZoom=500; zoom.reset(); zoom.update(ZoomMode.REGULAR); clock.addAndGet(3_000_000_000L);
         zoom.onWheel(1); check(zoom.readoutAlpha()==0,"a scroll at the limit leaves the readout hidden");
-        CFG.showZoomPercentage=false; zoom.onWheel(-1); check(zoom.readoutAlpha()==0,"readout off hides it");
-        zoom.update(ZoomMode.NONE); CFG.showZoomPercentage=true; check(zoom.readoutAlpha()==0,"readout hides when the zoom ends");
+        CFG.regularShowZoomLevel=false; zoom.onWheel(-1); check(zoom.readoutAlpha()==0,"readout off hides it");
+        zoom.update(ZoomMode.NONE); check(zoom.readoutAlpha()==0,"readout hides when the zoom ends");
+        zoom.update(ZoomMode.REGULAR); check(zoom.readoutAlpha()==0,"regular readout has its own switch");
+        zoom.update(ZoomMode.NONE); zoom.update(ZoomMode.CINEMATIC); check(zoom.readoutAlpha()==255,"cinematic readout ignores the regular switch");
+        zoom.update(ZoomMode.NONE); CFG.regularShowZoomLevel=true;
         check(ZoomMath.readout(8.91,"{zoom}x").equals("8.9x") && ZoomMath.readout(0.5,"{zoom}x").equals("0.5x") && ZoomMath.readout(12.4,"{zoom}x").equals("12x")
                 && ZoomMath.readout(9.97,"{zoom}x").equals("10x") && ZoomMath.readout(3,"x{zoom}").equals("x3") && ZoomMath.readout(8.91,"{zoom}%").equals("891%"),"readout format");
         CFG.readoutFormat="no token"; CFG.clamp(); check(CFG.readoutFormat.equals("{zoom}x"),"format without {zoom} falls back");

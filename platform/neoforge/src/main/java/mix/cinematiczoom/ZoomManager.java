@@ -189,6 +189,6 @@ public final class ZoomManager {
         }
         int alpha = ZOOM.readoutAlpha();
         // Text drawn nearly transparent comes out opaque on older versions, so skip the faint end.
-        if (alpha > 8) context.drawCenteredString(Minecraft.getInstance().font, ZOOM.readoutText(), width / 2, BarGeometry.readoutY(bars.bottom() * height, height, 9, height - 68), (alpha << 24) | 0xFFFFFF);
+        if (alpha > 8) context.drawCenteredString(Minecraft.getInstance().font, ZOOM.readoutText(), width / 2, BarGeometry.readoutY(ZOOM.readoutBarBottom() * height, height, 9, height - 68), (alpha << 24) | 0xFFFFFF);
     }
 }

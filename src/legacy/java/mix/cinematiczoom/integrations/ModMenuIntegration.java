@@ -112,6 +112,13 @@ public final class ModMenuIntegration implements ModMenuApi {
             );
 
             cinematicCat.addEntry(
+                eb.startBooleanToggle(Text.translatable("cinematiczoom.option.show_zoom_percentage"), cfg.showZoomPercentage)
+                  .setTooltip(Text.translatable("cinematiczoom.option.show_zoom_percentage.tooltip"))
+                  .setSaveConsumer(v -> cfg.showZoomPercentage = v)
+                  .build()
+            );
+
+            cinematicCat.addEntry(
                 eb.startBooleanToggle(Text.translatable("cinematiczoom.option.hide_hud"), cfg.cinematicHideHud)
                   .setTooltip(Text.translatable("cinematiczoom.option.hide_hud.tooltip"))
                   .setSaveConsumer(v -> cfg.cinematicHideHud = v)
@@ -216,6 +223,13 @@ public final class ModMenuIntegration implements ModMenuApi {
             );
 
             regularCat.addEntry(
+                eb.startBooleanToggle(Text.translatable("cinematiczoom.option.show_zoom_percentage"), cfg.regularShowZoomLevel)
+                  .setTooltip(Text.translatable("cinematiczoom.option.regular_show_zoom_level.tooltip"))
+                  .setSaveConsumer(v -> cfg.regularShowZoomLevel = v)
+                  .build()
+            );
+
+            regularCat.addEntry(
                 eb.startBooleanToggle(Text.translatable("cinematiczoom.option.hide_hud"), cfg.regularHideHud)
                   .setTooltip(Text.translatable("cinematiczoom.option.hide_hud.tooltip"))
                   .setSaveConsumer(v -> cfg.regularHideHud = v)
@@ -308,13 +322,6 @@ public final class ModMenuIntegration implements ModMenuApi {
                 eb.startBooleanToggle(Text.translatable("cinematiczoom.option.zoom_stacking"), cfg.zoomStacking)
                   .setTooltip(Text.translatable("cinematiczoom.option.zoom_stacking.tooltip"))
                   .setSaveConsumer(v -> cfg.zoomStacking = v)
-                  .build()
-            );
-
-            generalCat.addEntry(
-                eb.startBooleanToggle(Text.translatable("cinematiczoom.option.show_zoom_percentage"), cfg.showZoomPercentage)
-                  .setTooltip(Text.translatable("cinematiczoom.option.show_zoom_percentage.tooltip"))
-                  .setSaveConsumer(v -> cfg.showZoomPercentage = v)
                   .build()
             );
 

@@ -8,6 +8,7 @@ All notable changes to Cinematic Zoom Extended are documented here. This project
 
 - The zoom readout shows the zoom level, such as 3x or 8.9x, instead of a percentage. "Zoom level format" changes how it reads: `{zoom}x`, `x{zoom}` or `{zoom}%`. The setting to show it is now "Show zoom level".
 - The zoom readout sits in the bottom bar during a cinematic zoom and follows it as it moves. It goes back above the hotbar when there's no bar.
+- "Show zoom level" is set separately for cinematic and regular zoom, in their own tabs. A setting saved by 1.3 applies to both.
 
 ## [1.3.0] - 2026-11-13
 

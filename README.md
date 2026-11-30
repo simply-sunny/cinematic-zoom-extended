@@ -77,7 +77,7 @@ Open **Mod Menu → Cinematic Zoom Extended → Settings**. Every setting is the
 | Tick when scrolling | On | A soft tick for each wheel step, higher going in and lower going out. |
 | Zoom sounds | On | The spyglass sounds when a zoom starts and ends. |
 | Screenshot sound | On | A click as the bars shut and a softer one as they open. |
-| Show zoom level | On | Shows the magnification, such as `3x`, when a zoom starts or you scroll. It sits in the bottom bar during a cinematic zoom. |
+| Show zoom level | On | Shows the magnification, such as `3x`, when a zoom starts or you scroll. It sits in the bottom bar during a cinematic zoom. Set in the Cinematic and Regular tabs, separately. |
 | Zoom level format | `{zoom}x` | How the zoom level reads: `{zoom}x` shows `3x`, `x{zoom}` shows `x3`, `{zoom}%` shows `300%`. |
 | Screenshot shutter | On | Black bars snap shut and open on each screenshot. |
 | Full frame rate HUD while zooming | On | Switches off HUD frame-rate limiters such as Gnetum while a zoom is on screen, so the bars stay smooth. |

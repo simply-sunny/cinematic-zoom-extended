@@ -293,7 +293,7 @@ public final class ZoomRegressionTest {
             var graphics = new net.minecraft.client.gui.GuiGraphicsExtractor();
             ZoomManager.renderBars(graphics);
             require(graphics.texts.equals(java.util.List.of("3x")), "expected 3x, drew " + graphics.texts);
-            CFG.showZoomPercentage = false;
+            CFG.regularShowZoomLevel = false;
             graphics = new net.minecraft.client.gui.GuiGraphicsExtractor();
             ZoomManager.renderBars(graphics);
             require(graphics.texts.isEmpty(), "zoom percentage drew with the setting off");

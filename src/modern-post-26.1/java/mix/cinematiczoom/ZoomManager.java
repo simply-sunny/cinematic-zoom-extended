@@ -226,7 +226,7 @@ public final class ZoomManager {
         // Text drawn nearly transparent comes out opaque on older versions, so skip the faint end.
         if (alpha > 8) {
             var font = Minecraft.getInstance().font;
-            int y = BarGeometry.readoutY(bars.bottom() * height, height, 9, height - 68);
+            int y = BarGeometry.readoutY(ZOOM.readoutBarBottom() * height, height, 9, height - 68);
             context.centeredText(font, ZOOM.readoutText(), width / 2, y, (alpha << 24) | 0xFFFFFF);
         }
     }
