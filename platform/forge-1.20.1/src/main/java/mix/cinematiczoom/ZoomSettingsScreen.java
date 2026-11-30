@@ -316,6 +316,14 @@ public final class ZoomSettingsScreen {
             );
 
             generalCat.addEntry(
+                eb.startStrField(Component.translatable("cinematiczoom.option.readout_format"), cfg.readoutFormat)
+                  .setDefaultValue("{zoom}x")
+                  .setTooltip(Component.translatable("cinematiczoom.option.readout_format.tooltip"))
+                  .setSaveConsumer(v -> cfg.readoutFormat = v)
+                  .build()
+            );
+
+            generalCat.addEntry(
                 eb.startBooleanToggle(Component.translatable("cinematiczoom.option.screenshot_shutter"), cfg.screenshotShutter)
                   .setTooltip(Component.translatable("cinematiczoom.option.screenshot_shutter.tooltip"))
                   .setSaveConsumer(v -> cfg.screenshotShutter = v)

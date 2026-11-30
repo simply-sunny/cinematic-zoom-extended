@@ -319,6 +319,14 @@ public final class ModMenuIntegration implements ModMenuApi {
             );
 
             generalCat.addEntry(
+                eb.startStrField(Text.translatable("cinematiczoom.option.readout_format"), cfg.readoutFormat)
+                  .setDefaultValue("{zoom}x")
+                  .setTooltip(Text.translatable("cinematiczoom.option.readout_format.tooltip"))
+                  .setSaveConsumer(v -> cfg.readoutFormat = v)
+                  .build()
+            );
+
+            generalCat.addEntry(
                 eb.startBooleanToggle(Text.translatable("cinematiczoom.option.screenshot_shutter"), cfg.screenshotShutter)
                   .setTooltip(Text.translatable("cinematiczoom.option.screenshot_shutter.tooltip"))
                   .setSaveConsumer(v -> cfg.screenshotShutter = v)

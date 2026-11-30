@@ -75,16 +75,17 @@ public final class FeatureRegressionTest {
         zoom.update(ZoomMode.REGULAR); check(!zoom.barGeometry(1920,1080).visible(),"cinematic switch clears bars");
         // Zoom level readout: shown on start and on a wheel change, then faded out.
         defaults(); CFG.regularStartingZoom=3; zoom.reset(); zoom.update(ZoomMode.REGULAR);
-        check(zoom.readoutText().equals("3×") && zoom.readoutAlpha()==255,"readout shows on zoom start");
+        check(zoom.readoutText().equals("3x") && zoom.readoutAlpha()==255,"readout shows on zoom start");
         clock.addAndGet(1_750_000_000); check(zoom.readoutAlpha()>0 && zoom.readoutAlpha()<255,"readout fades");
         clock.addAndGet(500_000_000); check(zoom.readoutAlpha()==0,"readout hides");
-        CFG.discreteScroll=true; zoom.onWheel(1); check(zoom.readoutText().equals("4×") && zoom.readoutAlpha()==255,"readout shows on scroll");
+        CFG.discreteScroll=true; zoom.onWheel(1); check(zoom.readoutText().equals("4x") && zoom.readoutAlpha()==255,"readout shows on scroll");
         clock.addAndGet(3_000_000_000L); CFG.regularStartingZoom=500; zoom.reset(); zoom.update(ZoomMode.REGULAR); clock.addAndGet(3_000_000_000L);
         zoom.onWheel(1); check(zoom.readoutAlpha()==0,"a scroll at the limit leaves the readout hidden");
         CFG.showZoomPercentage=false; zoom.onWheel(-1); check(zoom.readoutAlpha()==0,"readout off hides it");
         zoom.update(ZoomMode.NONE); CFG.showZoomPercentage=true; check(zoom.readoutAlpha()==0,"readout hides when the zoom ends");
-        check(ZoomMath.readout(8.91).equals("8.9×") && ZoomMath.readout(0.5).equals("0.5×") && ZoomMath.readout(12.4).equals("12×")
-                && ZoomMath.readout(9.97).equals("10×") && ZoomMath.readout(500).equals("500×"),"readout format");
+        check(ZoomMath.readout(8.91,"{zoom}x").equals("8.9x") && ZoomMath.readout(0.5,"{zoom}x").equals("0.5x") && ZoomMath.readout(12.4,"{zoom}x").equals("12x")
+                && ZoomMath.readout(9.97,"{zoom}x").equals("10x") && ZoomMath.readout(3,"x{zoom}").equals("x3") && ZoomMath.readout(8.91,"{zoom}%").equals("891%"),"readout format");
+        CFG.readoutFormat="no token"; CFG.clamp(); check(CFG.readoutFormat.equals("{zoom}x"),"format without {zoom} falls back");
         check(BarGeometry.readoutY(0,240,9,172)==172,"no bar: readout above the hotbar");
         check(BarGeometry.readoutY(36,240,9,172)==218,"readout centred in a thick bar");
         int thin=BarGeometry.readoutY(12,240,9,172); check(thin>172 && thin<240-12,"thin bar: readout between");

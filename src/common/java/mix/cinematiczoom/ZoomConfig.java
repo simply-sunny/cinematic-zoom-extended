@@ -61,6 +61,7 @@ public final class ZoomConfig {
     public boolean cinematicVignette = true;
     public boolean regularVignette = false;
     public boolean showZoomPercentage = true;
+    public String readoutFormat = "{zoom}x";
     public boolean screenshotShutter = true;
     public boolean overrideHudFrameLimiters = true;
     public boolean logarithmicScroll = true;
@@ -297,6 +298,7 @@ public final class ZoomConfig {
         if (barSwitchMode == null) barSwitchMode = BarAnimationMode.SMOOTH;
         if (fovMode == null) fovMode = FovMode.ACCURATE;
         if (spyglassZoom == null) spyglassZoom = SpyglassZoom.OFF;
+        if (readoutFormat == null || !readoutFormat.contains("{zoom}")) readoutFormat = "{zoom}x";
         barEnterMs = Math.max(0, Math.min(60000, barEnterMs));
         barExitMs = Math.max(0, Math.min(60000, barExitMs));
         barSwitchMs = Math.max(0, Math.min(60000, barSwitchMs));

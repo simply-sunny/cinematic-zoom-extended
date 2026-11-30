@@ -159,7 +159,7 @@ public final class ZoomController {
         return true;
     }
 
-    public String readoutText() { return ZoomMath.readout(held); }
+    public String readoutText() { return ZoomMath.readout(held, ZoomConfig.INSTANCE.readoutFormat); }
 
     /** Opacity of the readout from 0 to 255: shown for 1.5 s after a change, then faded over 0.5 s. */
     public int readoutAlpha() {
