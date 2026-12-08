@@ -2,7 +2,7 @@
 
 <h1 align="center">Cinematic Zoom Extended</h1>
 
-<p align="center">A configurable zoom with animated cinema bars.<br>Fabric, Forge &amp; NeoForge &nbsp;|&nbsp; 1.20.1 – 26.3</p>
+<p align="center">A configurable zoom with animated cinema bars.<br>Fabric, Forge &amp; NeoForge &nbsp;|&nbsp; 1.20.1 – 26.4 (26.4 on Fabric only)</p>
 
 <p align="center">
 <a href="https://modrinth.com/mod/cinematic-zoom-extended"><img src="https://img.shields.io/modrinth/dt/cinematic-zoom-extended?logo=modrinth&label=Modrinth&color=1bd96a" alt="Modrinth downloads"></a>
@@ -29,7 +29,7 @@ Choose the jar for your Minecraft version and loader:
 
 | Loader | Minecraft |
 | --- | --- |
-| Fabric, Quilt | 1.20.1, 1.21.1, 1.21.2–1.21.4, 1.21.5–1.21.6, 1.21.7–1.21.8, 1.21.9–1.21.11, 26.1–26.1.2, 26.2, 26.3 |
+| Fabric, Quilt | 1.20.1, 1.21.1, 1.21.2–1.21.4, 1.21.5–1.21.6, 1.21.7–1.21.8, 1.21.9–1.21.11, 26.1–26.1.2, 26.2, 26.3, 26.4 |
 | NeoForge | 1.20.1, 1.21.1, 1.21.2, 1.21.5, 1.21.7, 1.21.11, 26.1, 26.2, 26.3 |
 | Forge | 1.20.1, 1.21.1, 1.21.5, 1.21.7, 1.21.11, 26.1, 26.2, 26.3 |
 

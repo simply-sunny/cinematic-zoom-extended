@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ALL_TARGETS=(1.20.1 1.21.1 1.21.2 1.21.5 1.21.7 1.21.11 26.1 26.2 26.3)
+ALL_TARGETS=(1.20.1 1.21.1 1.21.2 1.21.5 1.21.7 1.21.11 26.1 26.2 26.3 26.4)
 # Each jar also covers these versions. Run one as <jar target>@<Minecraft version>. They need CLEAN=1
 # because a world from a newer version won't open in an older one.
 COMPAT_TARGETS=(1.21.2@1.21.3 1.21.2@1.21.4 1.21.5@1.21.6 1.21.7@1.21.8 1.21.11@1.21.9 1.21.11@1.21.10 26.1@26.1.1 26.1@26.1.2)
@@ -31,14 +31,6 @@ else
 	exit 1
 fi
 
-java_for() {
-	case "$1" in
-		1.20.1|1.21.*) echo "${JAVA21:-/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home}" ;;
-		26.*) echo "${JAVA25:-/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home}" ;;
-		*) echo "${JAVA_HOME:-}" ;;
-	esac
-}
-
 ensure_option() {
 	local file="$1" key="$2" value="$3"
 	touch "$file"
@@ -54,8 +46,8 @@ run_target() {
 	local target="${label%@*}"
 	local compat=""
 	if [ "$label" != "$target" ]; then compat="${label#*@}"; fi
-	local java_home
-	java_home="$(java_for "$target")"
+	# Loom needs Java 25 to run Gradle, for every target.
+	local java_home="${JAVA25:-/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home}"
 	if [ ! -x "$java_home/bin/java" ]; then
 		echo "[$target] missing Java at $java_home" >&2
 		return 1

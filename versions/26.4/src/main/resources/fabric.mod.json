@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "cinematiczoom_extended",
+	"version": "${version}",
+	"name": "Cinematic Zoom Extended",
+	"description": "Cinematic aspect profiles, independent bar animations, dual zoom profiles, and accurate magnification up to 500x.",
+	"authors": [
+		"simply-sunny",
+		"Mel1x"
+	],
+	"contributors": [
+		"KubePixel"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/cinematic-zoom-extended",
+		"sources": "https://github.com/simply-sunny/cinematic-zoom-extended",
+		"issues": "https://github.com/simply-sunny/cinematic-zoom-extended/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/cinematiczoom/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"mix.cinematiczoom.CinematicZoomClient"
+		],
+		"modmenu": [
+			"mix.cinematiczoom.integrations.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"cinematiczoom.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.14",
+		"minecraft": "26.4",
+		"java": ">=25",
+		"fabric-api": "*",
+		"cloth-config2": ">=26.3.159",
+		"modmenu": "*"
+	},
+	"breaks": {
+		"cinematiczoom": "*"
+	}
+}

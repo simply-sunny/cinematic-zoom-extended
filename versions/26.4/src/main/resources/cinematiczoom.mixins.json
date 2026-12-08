@@ -1,0 +1,25 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "mix.cinematiczoom.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"GnetumConfigMixin",
+		"FlashbackFlySpeedMixin",
+		"KeyMappingMixin",
+		"ScreenshotMixin",
+		"PlayerMixin",
+		"CameraMixin",
+		"MouseMixin",
+		"OptionsMixin",
+		"MinecraftMixin",
+		"GuiMixin",
+		"ScreenshotKeyMixin",
+		"HudMixin",
+		"FirstPersonHandsAndItemsRendererMixin",
+		"GameRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

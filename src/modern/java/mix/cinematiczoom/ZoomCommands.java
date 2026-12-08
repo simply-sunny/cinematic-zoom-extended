@@ -5,7 +5,6 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -21,10 +20,10 @@ public final class ZoomCommands {
                 .then(ClientCommands.literal("off").executes(ctx -> off(ctx.getSource())))
                 .then(ClientCommands.literal("on").executes(ctx -> on(ctx.getSource())))
                 .then(ClientCommands.argument("setting", StringArgumentType.word())
-                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(ZoomSettings.names(), builder))
+                        .suggests((ctx, builder) -> ZoomSuggestions.suggest(ZoomSettings.names(), builder))
                         .executes(ctx -> send(ctx.getSource(), ZoomSettings.get(StringArgumentType.getString(ctx, "setting"))))
                         .then(ClientCommands.argument("value", StringArgumentType.greedyString())
-                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                                .suggests((ctx, builder) -> ZoomSuggestions.suggest(
                                         ZoomSettings.values(StringArgumentType.getString(ctx, "setting")), builder))
                                 .executes(ctx -> send(ctx.getSource(), ZoomSettings.set(
                                         StringArgumentType.getString(ctx, "setting"), StringArgumentType.getString(ctx, "value")))))));

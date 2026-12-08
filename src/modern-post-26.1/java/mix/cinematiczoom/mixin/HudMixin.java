@@ -1,10 +1,10 @@
 package mix.cinematiczoom.mixin;
 
 import mix.cinematiczoom.ZoomManager;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.world.entity.Entity;
@@ -37,7 +37,7 @@ public abstract class HudMixin {
     // A zoom that keeps the vignette draws it here, inside the bars, whether or not it hides the HUD.
     // The game's own call is skipped meanwhile so it isn't drawn twice.
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    private void cinematiczoom$vignetteInsideBars(GuiGraphicsExtractor extractor, DeltaTracker tracker, CallbackInfo ci) {
+    private void cinematiczoom$vignetteInsideBars(CallbackInfo ci, @Local(argsOnly = true) GuiGraphicsExtractor extractor) {
         if (isHidden || !ZoomManager.keepsVignette() || !minecraft.options.vignette().get()
                 || minecraft.level == null || minecraft.gui.screen() instanceof LevelLoadingScreen) return;
         cinematiczoom$drawingVignette = true;
@@ -63,7 +63,7 @@ public abstract class HudMixin {
     // The hidden flag is copied to the render state, where it also hides the hand. Put the real
     // value back so the zoom's own hand setting decides that.
     @Inject(method = "extractRenderState", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/state/gui/GuiRenderState;isHudHidden:Z", shift = At.Shift.AFTER))
-    private void cinematiczoom$keepHandFlag(GuiGraphicsExtractor extractor, DeltaTracker tracker, CallbackInfo ci) {
+    private void cinematiczoom$keepHandFlag(CallbackInfo ci) {
         minecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden = isHidden;
     }
 
@@ -84,28 +84,28 @@ public abstract class HudMixin {
     }
 
     @Inject(method = "extractCrosshair", at = @At("HEAD"), cancellable = true)
-    private void cinematiczoom$hideCrosshair(GuiGraphicsExtractor extractor, DeltaTracker tracker, CallbackInfo ci) {
+    private void cinematiczoom$hideCrosshair(CallbackInfo ci) {
         if (ZoomManager.shouldHideCrosshair()) {
             ci.cancel();
         }
     }
 
     @Inject(method = "extractHotbarAndDecorations", at = @At("HEAD"), cancellable = true)
-    private void cinematiczoom$hideHotbar(GuiGraphicsExtractor extractor, DeltaTracker tracker, CallbackInfo ci) {
+    private void cinematiczoom$hideHotbar(CallbackInfo ci) {
         if (ZoomManager.shouldHideHud()) {
             ci.cancel();
         }
     }
 
     @Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
-    private void cinematiczoom$hideEffects(GuiGraphicsExtractor extractor, DeltaTracker tracker, CallbackInfo ci) {
+    private void cinematiczoom$hideEffects(CallbackInfo ci) {
         if (ZoomManager.shouldHideHud()) {
             ci.cancel();
         }
     }
 
     @Inject(method = "extractBossOverlay", at = @At("HEAD"), cancellable = true)
-    private void cinematiczoom$hideBossOverlay(GuiGraphicsExtractor extractor, DeltaTracker tracker, CallbackInfo ci) {
+    private void cinematiczoom$hideBossOverlay(CallbackInfo ci) {
         if (ZoomManager.shouldHideHud()) {
             ci.cancel();
         }

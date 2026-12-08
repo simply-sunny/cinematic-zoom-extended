@@ -2,6 +2,16 @@
 
 All notable changes to Cinematic Zoom Extended are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Minecraft 26.4 on Fabric.
+
+### Known issues
+
+- 26.4: opening the settings screen crashes the game until Cloth Config releases a 26.4 build. Use `/cze <setting> [value]` instead.
+
 ## [1.4.0] - 2026-11-30
 
 ### Added

@@ -2,7 +2,7 @@
 
 ## Build and verify
 
-- Use JDK 25. Run `./gradlew test buildAll` for the regression suite and all nine release jars in `build/libs/`.
+- Use JDK 25. Run `./gradlew test buildAll` for the regression suite and all ten release jars in `build/libs/`.
 - For one target, run `./gradlew -PonlyTarget=26.3 :26.3:build`. Read `build.gradle` and `settings.gradle` before changing the supported targets or shared source sets.
 - After a command fails, inspect its error and relevant files before retrying.
 
