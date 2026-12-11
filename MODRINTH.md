@@ -19,7 +19,6 @@ This file is the source of truth for the Modrinth project settings, version meta
 | Additional categories | *(none)* |
 | Source | https://github.com/simply-sunny/cinematic-zoom-extended |
 | Issues | https://github.com/simply-sunny/cinematic-zoom-extended/issues |
-| Wiki / docs | https://simply-sunny.github.io/cinematic-zoom-extended/ |
 | Discord | *(none)* |
 | Donation links | *(none)* |
 | Icon | `src/main/resources/assets/cinematiczoom/icon.png` — 512×512 PNG |
@@ -229,7 +228,7 @@ For Minecraft 1.20.1 to 26.3 on Fabric, Quilt, Forge or NeoForge. Client-side on
 
 ## More
 
-Settings and every supported version are on the [wiki](https://simply-sunny.github.io/cinematic-zoom-extended/).
+Settings and every supported version are in the [README](https://github.com/simply-sunny/cinematic-zoom-extended#readme).
 
 A fork of [Cinematic Zoom (Fabric)](https://modrinth.com/mod/cinematic-zoom-fabric) by [Mel1x](https://github.com/mel1x), based on [Cinematic Zoom](https://modrinth.com/mod/cinematiczoom-original) by [KubePixel](https://modrinth.com/user/KubePixel). Published with permission. Not affiliated with or endorsed by Mojang, Microsoft, Mel1x or KubePixel.
 

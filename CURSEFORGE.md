@@ -17,7 +17,6 @@ This file records the CurseForge project settings and uploaded release filenames
 | Avatar | `src/main/resources/assets/cinematiczoom/icon.png` |
 | Source | https://github.com/simply-sunny/cinematic-zoom-extended |
 | Issues | https://github.com/simply-sunny/cinematic-zoom-extended/issues |
-| Wiki / docs | https://simply-sunny.github.io/cinematic-zoom-extended/ |
 | Required dependencies | Fabric: Fabric API (`fabric-api`), Cloth Config (`cloth-config`), Mod Menu (`modmenu`). NeoForge and Forge 1.20.1: Cloth Config. Forge 1.21.1 and newer: none. |
 
 ## Version metadata
@@ -199,7 +198,7 @@ For Minecraft 1.20.1 to 26.3 on Fabric, Quilt, Forge or NeoForge. Client-side on
 
 ## More
 
-Settings and every supported version are on the [wiki](https://simply-sunny.github.io/cinematic-zoom-extended/).
+Settings and every supported version are in the [README](https://github.com/simply-sunny/cinematic-zoom-extended#readme).
 
 A fork of [Cinematic Zoom (Fabric)](https://www.curseforge.com/minecraft/mc-mods/cinematic-zoom-fabric) by [Mel1x](https://github.com/mel1x), based on [Cinematic Zoom](https://www.curseforge.com/minecraft/mc-mods/cinematic-zoom) by [KubePixel](https://www.curseforge.com/members/kubepixel/projects). Published with permission. Not affiliated with or endorsed by Mojang, Microsoft, Mel1x or KubePixel.
 
