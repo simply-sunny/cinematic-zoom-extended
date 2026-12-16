@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Upload the built jars to CurseForge using the release sheets and gradle.properties.
 
-Usage: CURSEFORGE_API_KEY=... python3 scripts/publish-curseforge.py <project-id> [--dry-run]
+Usage: CURSEFORGE_API_KEY=... python3 scripts/publish-curseforge.py <project-id> [target ...] [--dry-run]
 """
 import json
 import os
@@ -17,7 +17,9 @@ PROPERTIES = dict(re.findall(r"^([a-z_]+)=(.+)$", (ROOT / "gradle.properties").r
 VERSION = PROPERTIES["mod_version"].strip()
 ARCHIVE = PROPERTIES["archives_base_name"].strip()
 
-TARGETS = ["1.20.1", "1.21.1", "1.21.2", "1.21.5", "1.21.7", "1.21.11", "26.1", "26.2", "26.3"]
+TARGETS = ["1.20.1", "1.21.1", "1.21.2", "1.21.5", "1.21.7", "1.21.11", "26.1", "26.2", "26.3", "26.4"]
+# Targets with no Forge or NeoForge build.
+FABRIC_ONLY = {"26.4"}
 LABELS = {"fabric": "Fabric", "forge": "Forge", "neoforge": "NeoForge"}
 # Fabric jars that cover more than one Minecraft version: target -> (jar name, versions).
 FABRIC_RANGES = {
@@ -44,11 +46,13 @@ def jar_dir(minecraft, loader):
     return ROOT / "platform" / loader / "build" / minecraft / "libs"
 
 
-def builds():
+def builds(targets):
     """Yield (target, jar name, versions, loader, loader tags, relations). Forge published no 1.21.2 loader."""
-    for target in TARGETS:
+    for target in targets:
         name, versions = FABRIC_RANGES.get(target, (target, [target]))
         yield target, name, versions, "fabric", ["Fabric", "Quilt"], [FABRIC_API, CLOTH_CONFIG, MOD_MENU]
+        if target in FABRIC_ONLY:
+            continue
         yield target, target, [target], "neoforge", ["NeoForge"], [CLOTH_CONFIG]
         if target != "1.21.2":
             yield target, target, [target], "forge", ["Forge"], [CLOTH_CONFIG] if target == "1.20.1" else []
@@ -101,10 +105,11 @@ def main():
         sys.exit(__doc__)
     project_id = sys.argv[1]
     dry_run = "--dry-run" in sys.argv
+    targets = [a for a in sys.argv[2:] if a != "--dry-run"] or TARGETS
     ids = version_ids()
     notes = changelog()
 
-    for target, name, versions, loader, loader_tags, relations in builds():
+    for target, name, versions, loader, loader_tags, relations in builds(targets):
         jar = jar_dir(target, loader) / f"{ARCHIVE}-{name}-{loader}-{VERSION}.jar"
         if not jar.is_file():
             sys.exit(f"missing {jar}")

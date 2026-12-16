@@ -66,8 +66,8 @@ def minecraftTargets = [
 	],
 	'26.4': [
 		minecraft: '26.4', java: 25,
-		loader: '0.19.5', fabricApi: '0.169.2+26.4',
-		clothConfig: '26.3.159', modMenu: '22.0.0-beta.2', modVersion: rootProject.property('mod_version'),
+		loader: '0.19.5', fabricApi: '0.169.4+26.4',
+		clothConfig: '26.4.173', modMenu: '22.0.0-rc.1', modVersion: rootProject.property('mod_version'),
 		legacy: false
 	]
 ]
