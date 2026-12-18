@@ -1,5 +1,5 @@
 plugins { id 'net.neoforged.moddev' version '2.0.148' }
-version = '1.4.0'
+version = '1.4.2'
 group = 'mix.cinematiczoom'
 def targets = [
     '1.21.1': ['21.1.264','15.0.140',21],
@@ -9,7 +9,8 @@ def targets = [
     '1.21.11':['21.11.48','21.11.153',21],
     '26.1':['26.1.0.19-beta','26.1.154',25],
     '26.2':['26.2.0.93','26.2.155',25],
-    '26.3':['26.3.0.95','26.3.159',25]
+    '26.3':['26.3.0.95','26.3.159',25],
+    '26.4.1':['26.4.1.0-beta','26.4.173',25]
 ]
 ext.mcTarget = findProperty('mc') ?: '1.21.11'
 def target = targets[mcTarget]
@@ -38,13 +39,15 @@ def adapter = tasks.register('generateAdapter', Sync) {
                 code = code.replace('event.registerCategory(CATEGORY);','')
             }
             if (mcTarget.startsWith('26.')) code = code.replace('GuiGraphics','GuiGraphicsExtractor').replace('drawCenteredString','centeredText')
-            if (mcTarget in ['26.2','26.3']) code = code.replace('client.screen','client.gui.screen()').replace('Minecraft.getInstance().screen','Minecraft.getInstance().gui.screen()')
-            if (mcTarget == '26.3') {
+            if (mcTarget in ['26.2','26.3','26.4.1']) code = code.replace('client.screen','client.gui.screen()').replace('Minecraft.getInstance().screen','Minecraft.getInstance().gui.screen()')
+            if (mcTarget in ['26.3','26.4.1']) {
                 code = code.replace('code,CATEGORY','com.mojang.blaze3d.platform.InputConstants.Type.KEYBOARD,code,CATEGORY')
                 ['67':'C','86':'V','265':'UP','264':'DOWN','263':'LEFT','262':'RIGHT'].each { number, key ->
                     code = code.replace(",${number},event", ",com.mojang.blaze3d.platform.InputConstants.KEY_${key},event")
                 }
             }
+            if (mcTarget == '26.4.1') code = code.replace('RegisterGuiLayersEvent','RegisterHudLayersEvent').replace('RenderGuiLayerEvent','RenderHudLayerEvent').replace('(graphics,partial)->','graphics->')
+            if (mcTarget == '26.4.1' && file.name == 'ZoomAudio.java') code = code.replace('UI_BUTTON_CLICK.value()','UI_BUTTON_CLICK').replace('forUI(ZOOM_IN','forUI(net.minecraft.core.Holder.direct(ZOOM_IN)').replace('forUI(ZOOM_OUT','forUI(net.minecraft.core.Holder.direct(ZOOM_OUT)')
             file.text = code
         }
     }
@@ -57,6 +60,7 @@ processResources {
     inputs.property 'minecraft', mcTarget
     inputs.property 'loader', target[0]
     inputs.property 'cloth', target[1]
+    inputs.property 'version', project.version
     filesMatching('META-INF/neoforge.mods.toml') { expand minecraft: mcTarget, loader: target[0], cloth: target[1], modVersion: project.version }
 }
 tasks.withType(AbstractArchiveTask).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }

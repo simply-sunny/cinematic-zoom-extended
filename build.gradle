@@ -84,7 +84,8 @@ def compatibilityTargets = [
 	'1.21.10': [yarn: '1.21.10+build.3', fabricApi: '0.138.4+1.21.10', clothConfig: '20.0.149', modMenu: '16.0.1'],
 	'1.21.11': [yarn: '1.21.11+build.6', fabricApi: '0.141.4+1.21.11', clothConfig: '21.11.153', modMenu: '17.0.1-beta.1'],
 	'26.1.1': [fabricApi: '0.155.3+26.1.2', clothConfig: '26.1.154', modMenu: '18.0.2'],
-	'26.1.2': [fabricApi: '0.155.3+26.1.2', clothConfig: '26.1.154', modMenu: '18.0.2']
+	'26.1.2': [fabricApi: '0.155.3+26.1.2', clothConfig: '26.1.154', modMenu: '18.0.2'],
+	'26.4.1': [loader: '0.20.1', fabricApi: '0.169.5+26.4.1', clothConfig: '26.4.173', modMenu: '22.0.0-rc.1']
 ]
 
 subprojects {
@@ -180,11 +181,11 @@ subprojects {
 		}
 	} else {
 		javaDirectories << rootProject.file('src/modern/java')
-		if (target.minecraft in ['26.2', '26.3', '26.4']) {
+		if (project.name in ['26.2', '26.3', '26.4']) {
 			javaDirectories << rootProject.file('src/modern-post-26.1/java')
 		}
-		javaDirectories << rootProject.file(target.minecraft in ['26.3', '26.4'] ? 'src/modern-26.3/java' : 'src/modern-pre-26.3/java')
-		javaDirectories << rootProject.file(target.minecraft == '26.4' ? 'src/modern-26.4/java' : 'src/modern-pre-26.4/java')
+		javaDirectories << rootProject.file(project.name in ['26.3', '26.4'] ? 'src/modern-26.3/java' : 'src/modern-pre-26.3/java')
+		javaDirectories << rootProject.file(project.name == '26.4' ? 'src/modern-26.4/java' : 'src/modern-pre-26.4/java')
 	}
 
 	javaDirectories << project.file('src/main/java')

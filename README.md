@@ -17,9 +17,9 @@ Download the latest release from [Modrinth](https://modrinth.com/mod/cinematic-z
 
 | Minecraft | Loader | Java | Dependencies |
 | --- | --- | --- | --- |
-| 1.20.1, 1.21.1–1.21.11, 26.1–26.4 | Fabric, Quilt | 17 / 21 / 25 | [Fabric API](https://github.com/FabricMC/fabric-api), [Cloth Config](https://github.com/shedaniel/cloth-config), [Mod Menu](https://github.com/TerraformersMC/ModMenu) |
-| 1.20.1, 1.21.1, 1.21.2, 1.21.5, 1.21.7, 1.21.11, 26.1–26.3 | NeoForge | 17 / 21 / 25 | [Cloth Config](https://github.com/shedaniel/cloth-config) |
-| 1.20.1, 1.21.1, 1.21.5, 1.21.7, 1.21.11, 26.1–26.3 | Forge | 17 / 21 / 25 | [Cloth Config](https://github.com/shedaniel/cloth-config) (1.20.1 only) |
+| 1.20.1, 1.21.1–1.21.11, 26.1–26.4.1 | Fabric, Quilt | 17 / 21 / 25 | [Fabric API](https://github.com/FabricMC/fabric-api), [Cloth Config](https://github.com/shedaniel/cloth-config), [Mod Menu](https://github.com/TerraformersMC/ModMenu) |
+| 1.20.1, 1.21.1, 1.21.2, 1.21.5, 1.21.7, 1.21.11, 26.1–26.3, 26.4.1 | NeoForge | 17 / 21 / 25 | [Cloth Config](https://github.com/shedaniel/cloth-config) |
+| 1.20.1, 1.21.1, 1.21.5, 1.21.7, 1.21.11, 26.1–26.3, 26.4.1 | Forge | 17 / 21 / 25 | [Cloth Config](https://github.com/shedaniel/cloth-config) (1.20.1 only) |
 
 ## Features
 

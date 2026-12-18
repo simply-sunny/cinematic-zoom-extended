@@ -18,8 +18,8 @@ VERSION = PROPERTIES["mod_version"].strip()
 ARCHIVE = PROPERTIES["archives_base_name"].strip()
 
 TARGETS = ["1.20.1", "1.21.1", "1.21.2", "1.21.5", "1.21.7", "1.21.11", "26.1", "26.2", "26.3", "26.4"]
-# Targets with no Forge or NeoForge build.
-FABRIC_ONLY = {"26.4"}
+# Forge and NeoForge build 26.4.1, never 26.4.
+PLATFORM_TARGET = {"26.4": "26.4.1"}
 LABELS = {"fabric": "Fabric", "forge": "Forge", "neoforge": "NeoForge"}
 # Fabric jars that cover more than one Minecraft version: target -> (jar name, versions).
 FABRIC_RANGES = {
@@ -28,6 +28,7 @@ FABRIC_RANGES = {
     "1.21.7": ("1.21.7-1.21.8", ["1.21.7", "1.21.8"]),
     "1.21.11": ("1.21.9-1.21.11", ["1.21.9", "1.21.10", "1.21.11"]),
     "26.1": ("26.1", ["26.1", "26.1.1", "26.1.2"]),
+    "26.4": ("26.4", ["26.4", "26.4.1"]),
 }
 FABRIC_API = {"slug": "fabric-api", "type": "requiredDependency"}
 CLOTH_CONFIG = {"slug": "cloth-config", "type": "requiredDependency"}
@@ -51,11 +52,10 @@ def builds(targets):
     for target in targets:
         name, versions = FABRIC_RANGES.get(target, (target, [target]))
         yield target, name, versions, "fabric", ["Fabric", "Quilt"], [FABRIC_API, CLOTH_CONFIG, MOD_MENU]
-        if target in FABRIC_ONLY:
-            continue
-        yield target, target, [target], "neoforge", ["NeoForge"], [CLOTH_CONFIG]
+        platform = PLATFORM_TARGET.get(target, target)
+        yield platform, platform, [platform], "neoforge", ["NeoForge"], [CLOTH_CONFIG]
         if target != "1.21.2":
-            yield target, target, [target], "forge", ["Forge"], [CLOTH_CONFIG] if target == "1.20.1" else []
+            yield platform, platform, [platform], "forge", ["Forge"], [CLOTH_CONFIG] if target == "1.20.1" else []
 
 
 def request(path, data=None, content_type=None):

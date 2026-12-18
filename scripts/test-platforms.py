@@ -12,7 +12,7 @@ import subprocess
 from verify_captures import verify
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = ['1.20.1', '1.21.1', '1.21.2', '1.21.5', '1.21.7', '1.21.11', '26.1', '26.2', '26.3']
+VERSIONS = ['1.20.1', '1.21.1', '1.21.2', '1.21.5', '1.21.7', '1.21.11', '26.1', '26.2', '26.3', '26.4.1']
 FEATURES = ['normal', 'zoomed', 'aspect-4-3', 'aspect-1-1', 'regular-500x', 'exit', 'settings', 'linear-midpoint', 'smooth-midpoint', 'spyglass']
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--loader', required=True, choices=['forge', 'neoforge'])
