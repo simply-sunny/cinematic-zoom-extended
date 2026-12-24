@@ -10,7 +10,8 @@ This file is the source of truth for the Modrinth project settings, version meta
 | Slug | `cinematic-zoom-extended` |
 | Project type | Mod |
 | Project ID | `lMrP302U` |
-| Status | Draft, not submitted for review. Replaces the deleted project `nGcifVtU`. |
+| Status | Submitted for review on 2026-12-23. |
+| Disclosures | Derivative content: Cinematic Zoom (Fabric), Cinematic Zoom, the icon's curtain texture. AI-generated content: code and text. |
 | CurseForge project ID | `1763623` (slug `cinematic-zoom-extended`), uploaded with `scripts/publish-curseforge.py` |
 | Summary | A configurable zoom with animated cinema bars and two profiles, forked from Mel1x's Cinematic Zoom. |
 | License | MIT |
