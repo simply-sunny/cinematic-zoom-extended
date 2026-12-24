@@ -65,18 +65,20 @@ Upload in this order, with `cinematic` featured. Gallery files must be under **5
 
 ---
 
-A configurable zoom with animated cinema bars.
+# Cinematic Zoom Extended
 
-Hold a key and the view eases in while bars slide across the screen. Let go and it eases back.
+A fork of [Cinematic Zoom (Fabric)](https://modrinth.com/mod/cinematic-zoom-fabric) with two zoom profiles, animated cinema bars, custom easing and ultra-wide zoom.
 
-- Two profiles, each with its own key and settings
-- Zoom from 0.5× to 500× with the scroll wheel
-- Aspect ratios from 2.39:1 to 1:1, or your own
+## Features
+
+- Hold or toggle zoom with animated cinema bars
+- Camera-shutter screenshots
+- Two independent aspect profiles
 - Six easing curves
-- Spyglass mode and Flashback replay support
-- Camera shutter when you take a screenshot
-- Hide the HUD, crosshair and hands separately
-- Imports Zoomify, Ok Zoomer and Just Zoom settings
+- Ultra-wide zoom (0.5×) and scroll magnification
+- Mouse sensitivity scaling and view bobbing removal
+- Independent HUD, crosshair and hand hiding
+- Spyglass mode and [Flashback](https://modrinth.com/mod/flashback) replay support
 
 ## Changes from Cinematic Zoom (Fabric)
 
@@ -85,6 +87,7 @@ Hold a key and the view eases in while bars slide across the screen. Let go and 
 - Aspect ratios you can switch while zoomed
 - Easing curves for the zoom and the bars
 - Zooming out to 0.5×, and in up to 500×
+- Mouse sensitivity scaling and view bobbing removal
 - Separate settings to hide the HUD, crosshair and hands
 - Camera shutter on screenshots
 - Settings import from other zoom mods
