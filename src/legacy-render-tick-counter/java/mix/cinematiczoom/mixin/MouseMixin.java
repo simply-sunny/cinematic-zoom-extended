@@ -1,6 +1,7 @@
 package mix.cinematiczoom.mixin;
 
 import mix.cinematiczoom.ZoomManager;
+import mix.cinematiczoom.ZoomMath;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.Mouse;
 import org.lwjgl.glfw.GLFW;
@@ -36,7 +37,7 @@ public abstract class MouseMixin {
     private void cinematiczoom$onScroll(long window, double horizontal, double vertical, CallbackInfo ci) {
         if (client.currentScreen != null) return;
 
-        if (ZoomManager.onWheel(vertical)) {
+        if (ZoomManager.onWheel(ZoomMath.wheel(horizontal, vertical))) {
             ci.cancel();
         }
     }

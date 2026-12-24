@@ -45,6 +45,6 @@ public final class CinematicZoomClient {
         event.setFOV((float)ZoomMath.fov(event.getFOV(),ZoomManager.getCurrentFovMul(),ZoomConfig.INSTANCE.fovMode));
     }
     private boolean scroll(InputEvent.MouseScrollingEvent event) {
-        return Minecraft.getInstance().screen==null && ZoomManager.onWheel(event.getDeltaY());
+        return Minecraft.getInstance().screen==null && ZoomManager.onWheel(ZoomMath.wheel(event.getDeltaX(),event.getDeltaY()));
     }
 }

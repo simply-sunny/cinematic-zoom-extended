@@ -42,7 +42,7 @@ public final class CinematicZoomClient {
         event.setFOV((float)ZoomMath.fov(event.getFOV(),ZoomManager.getCurrentFovMul(),ZoomConfig.INSTANCE.fovMode));
     }
     private void scroll(InputEvent.MouseScrollingEvent event) {
-        if(Minecraft.getInstance().screen==null && ZoomManager.onWheel(event.getScrollDeltaY())) event.setCanceled(true);
+        if(Minecraft.getInstance().screen==null && ZoomManager.onWheel(ZoomMath.wheel(event.getScrollDeltaX(),event.getScrollDeltaY()))) event.setCanceled(true);
     }
     private void overlays(RegisterGuiLayersEvent event) {
         event.registerAboveAll(Identifier.parse("cinematiczoom_extended:bars"),(graphics,partial)->ZoomManager.renderBars(graphics));

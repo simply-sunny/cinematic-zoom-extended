@@ -63,6 +63,8 @@ public final class FeatureRegressionTest {
         zoom.onWheel(10000); near(zoom.magnification(),500);
         check(!zoom.barGeometry(1920,1080).visible(),"regular mode never has bars");
         check(!zoom.onWheel(Double.NaN) && !zoom.onWheel(Double.POSITIVE_INFINITY),"nonfinite wheel rejected");
+        check(ZoomMath.wheel(1,0,false)==1 && ZoomMath.wheel(-1,0,true)==1,"scrolling up with Shift held on macOS zooms in");
+        check(ZoomMath.wheel(5,-1,false)==-1 && ZoomMath.wheel(5,-1,true)==-1,"vertical scrolling wins over sideways");
         check(zoom.wheelZooms(),"the wheel zooms during a zoom");
         CFG.mouseWheelEnabled=false; check(!zoom.wheelZooms() && !zoom.onWheel(1),"scroll zoom off leaves the wheel free"); CFG.mouseWheelEnabled=true;
         zoom.reset(); check(!zoom.wheelZooms(),"the wheel is free with no zoom");

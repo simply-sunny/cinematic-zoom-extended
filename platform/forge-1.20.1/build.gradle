@@ -1,5 +1,5 @@
 plugins { id 'net.neoforged.moddev.legacyforge' version '2.0.148' }
-version = '1.4.0'
+version = '1.4.3'
 group = 'mix.cinematiczoom'
 def legacyNeo = project.hasProperty('legacyNeo')
 layout.buildDirectory = file(legacyNeo ? 'build/neoforge' : 'build/forge')
@@ -25,5 +25,6 @@ apply from: "../client-tests.gradle"
 
 processResources {
     inputs.property 'legacyNeo', legacyNeo
-    filesMatching('META-INF/mods.toml') { filter { line -> legacyNeo ? line.replace('[47.4.28,)', '[47.1.106,)') : line } }
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') { expand modVersion: project.version; filter { line -> legacyNeo ? line.replace('[47.4.28,)', '[47.1.106,)') : line } }
 }

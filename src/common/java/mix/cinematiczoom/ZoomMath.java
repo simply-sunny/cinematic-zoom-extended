@@ -3,7 +3,14 @@ package mix.cinematiczoom;
 public final class ZoomMath {
     public static final double MAX_MAGNIFICATION = 500;
     public static final float MIN_MULTIPLIER = 1f / 500f;
+    // Minecraft 26.3 moved input from GLFW to SDL, which reports sideways scrolling with the opposite sign.
+    private static final boolean SDL = ZoomMath.class.getClassLoader().getResource("org/lwjgl/sdl/SDL_Event.class") != null;
     private ZoomMath() {}
+    /** The wheel movement to zoom by. macOS turns a wheel into sideways scrolling while Shift is held. */
+    public static double wheel(double horizontal, double vertical) { return wheel(horizontal, vertical, SDL); }
+    static double wheel(double horizontal, double vertical, boolean sdl) {
+        return vertical != 0 ? vertical : sdl ? -horizontal : horizontal;
+    }
     public static double finiteClamp(double value, double min, double max, double fallback) {
         return Double.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
     }

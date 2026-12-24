@@ -1,6 +1,7 @@
 package mix.cinematiczoom.mixin;
 
 import mix.cinematiczoom.ZoomManager;
+import mix.cinematiczoom.ZoomMath;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.util.SmoothDouble;
@@ -32,6 +33,12 @@ public abstract class MouseMixin {
             this.accumulatedDX *= sensMul;
             this.accumulatedDY *= sensMul;
         }
+    }
+
+    // Forge's scroll event leaves out sideways scrolling.
+    @Inject(method = "onScroll(JDD)V", at = @At("HEAD"), cancellable = true)
+    private void cinematiczoom$onSidewaysScroll(long window, double horizontal, double vertical, CallbackInfo ci) {
+        if (vertical == 0 && minecraft.screen == null && ZoomManager.onWheel(ZoomMath.wheel(horizontal, vertical))) ci.cancel();
     }
 
     @Inject(method = "turnPlayer()V", at = @At("RETURN"))

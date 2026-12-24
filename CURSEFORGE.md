@@ -10,7 +10,7 @@ This file records the CurseForge project settings and uploaded release filenames
 | Slug | `cinematic-zoom-extended` |
 | Project ID | `1763623` |
 | Class | Mods |
-| Summary | A configurable zoom with animated cinema bars and two profiles. |
+| Summary | A configurable zoom with animated cinema bars and two profiles, forked from Mel1x's Cinematic Zoom. |
 | License | MIT |
 | Environment | Client-side only |
 | Loaders | Fabric, Quilt, Forge, NeoForge |
@@ -163,8 +163,8 @@ The uploaded 1.1.0 files and their file IDs:
 
 ```bash
 ./gradlew test buildAll
-for mc in 1.21.1 1.21.5 1.21.7 1.21.11 26.1 26.2 26.3; do ./gradlew -p platform/forge build -Pmc=$mc; done
-for mc in 1.21.1 1.21.2 1.21.5 1.21.7 1.21.11 26.1 26.2 26.3; do ./gradlew -p platform/neoforge build -Pmc=$mc; done
+for mc in 1.21.1 1.21.5 1.21.7 1.21.11 26.1 26.2 26.3 26.4.1; do ./gradlew -p platform/forge build -Pmc=$mc; done
+for mc in 1.21.1 1.21.2 1.21.5 1.21.7 1.21.11 26.1 26.2 26.3 26.4.1; do ./gradlew -p platform/neoforge build -Pmc=$mc; done
 ./gradlew -p platform/forge-1.20.1 build
 ./gradlew -p platform/forge-1.20.1 clean build -PlegacyNeo
 python3 scripts/publish-curseforge.py 1763623 --dry-run
@@ -179,16 +179,28 @@ A configurable zoom with animated cinema bars.
 Hold a key and the view eases in while bars slide across the screen. Let go and it eases back.
 
 - Two profiles, each with its own key and settings
-- Six easing curves
-- Zoom from 0.5× to 500×
+- Zoom from 0.5× to 500× with the scroll wheel
 - Aspect ratios from 2.39:1 to 1:1, or your own
-- Snap targets like `2x` or `45fov`
+- Six easing curves
+- Spyglass mode and Flashback replay support
+- Camera shutter when you take a screenshot
 - Hide the HUD, crosshair and hands separately
 - Imports Zoomify, Ok Zoomer and Just Zoom settings
 
+## Changes from Cinematic Zoom (Fabric)
+
+- Forge and NeoForge versions
+- A second profile with its own key and no bars
+- Aspect ratios you can switch while zoomed
+- Easing curves for the zoom and the bars
+- Zooming out to 0.5×, and in up to 500×
+- Separate settings to hide the HUD, crosshair and hands
+- Camera shutter on screenshots
+- Settings import from other zoom mods
+
 ## Installation
 
-For Minecraft 1.20.1 to 26.3 on Fabric, Quilt, Forge or NeoForge. Client-side only.
+For Minecraft 1.20.1 to 26.4.1 on Fabric, Quilt, Forge or NeoForge. Client-side only.
 
 1. Install these for your Minecraft version:
    - Fabric or Quilt: Fabric API, Cloth Config and Mod Menu
@@ -196,8 +208,10 @@ For Minecraft 1.20.1 to 26.3 on Fabric, Quilt, Forge or NeoForge. Client-side on
 2. Put the jar for your version and loader in `mods`.
 3. Remove any other Cinematic Zoom build.
 
-## More
+## Credits
 
-A fork of [Cinematic Zoom (Fabric)](https://www.curseforge.com/minecraft/mc-mods/cinematic-zoom-fabric) by [Mel1x](https://github.com/mel1x), based on [Cinematic Zoom](https://www.curseforge.com/minecraft/mc-mods/cinematic-zoom) by [KubePixel](https://www.curseforge.com/members/kubepixel/projects). Published with permission. Not affiliated with or endorsed by Mojang, Microsoft, Mel1x or KubePixel.
+- Forked from [Cinematic Zoom (Fabric)](https://www.curseforge.com/minecraft/mc-mods/cinematic-zoom-fabric) by [Mel1x](https://github.com/mel1x) ([source](https://github.com/mel1x/CinematicZoom)), published with permission.
+- Based on the original [Cinematic Zoom](https://www.curseforge.com/minecraft/mc-mods/cinematic-zoom) by [KubePixel](https://www.curseforge.com/members/kubepixel/projects).
+- The icon's curtain texture is by ColoredChromium ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [source](https://www.deviantart.com/coloredchromium/art/Curtains-Red-Transparency-Light-424984584)).
 
-MIT, see the [LICENSE](https://github.com/simply-sunny/cinematic-zoom-extended/blob/main/LICENSE). The icon's curtain texture is by ColoredChromium ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [source](https://www.deviantart.com/coloredchromium/art/Curtains-Red-Transparency-Light-424984584)). Minecraft is a trademark of Mojang Studios.
+Distributed under the [MIT License](https://github.com/simply-sunny/cinematic-zoom-extended/blob/main/LICENSE), with the original copyright notice preserved. Not affiliated with or endorsed by Mojang, Microsoft, Mel1x or KubePixel. Minecraft is a trademark of Mojang Studios.

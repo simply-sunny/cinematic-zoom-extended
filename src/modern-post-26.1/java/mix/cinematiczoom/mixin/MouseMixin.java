@@ -2,6 +2,7 @@ package mix.cinematiczoom.mixin;
 
 import com.mojang.blaze3d.Blaze3D;
 import mix.cinematiczoom.ZoomManager;
+import mix.cinematiczoom.ZoomMath;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import org.spongepowered.asm.mixin.Final;
@@ -36,7 +37,7 @@ public abstract class MouseMixin {
     private void cinematiczoom$onScroll(long window, double horizontal, double vertical, CallbackInfo ci) {
         if (minecraft.gui.screen() != null) return;
 
-        if (ZoomManager.onWheel(vertical)) {
+        if (ZoomManager.onWheel(ZoomMath.wheel(horizontal, vertical))) {
             ci.cancel();
         }
     }
