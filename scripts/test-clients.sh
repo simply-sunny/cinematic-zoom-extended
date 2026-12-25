@@ -65,12 +65,13 @@ run_target() {
 	mkdir -p "$run/autotest"
 	# Without a version line the game treats options.txt as ancient, fails to read it and shows
 	# the accessibility onboarding. Stamp it with this Minecraft version's data version.
-	if ! grep -q '^version:' "$run/options.txt" 2>/dev/null; then
+	touch "$run/options.txt"
+	if ! grep -q '^version:' "$run/options.txt"; then
 		local mc="${compat:-$target}" data_version
 		data_version="$(unzip -p "$HOME/.gradle/caches/fabric-loom/$mc/minecraft-client.jar" version.json 2>/dev/null \
 			| python3 -c 'import json,sys; print(json.load(sys.stdin)["world_version"])' 2>/dev/null || true)"
 		if [ -n "$data_version" ]; then
-			{ echo "version:$data_version"; cat "$run/options.txt" 2>/dev/null; } >"$run/options.txt.new" && mv "$run/options.txt.new" "$run/options.txt"
+			{ echo "version:$data_version"; cat "$run/options.txt"; } >"$run/options.txt.new" && mv "$run/options.txt.new" "$run/options.txt"
 		fi
 	fi
 	ensure_option "$run/options.txt" onboardAccessibility false

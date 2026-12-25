@@ -49,4 +49,7 @@ if (project.hasProperty('testClient')) {
             args testArgs
         }
     }
+} else {
+    // A build after a test run can keep that run's compiled classes.
+    tasks.named('jar') { exclude 'mix/cinematiczoom/autotest/**' }
 }
