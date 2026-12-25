@@ -8,7 +8,7 @@ import argparse
 from pathlib import Path
 import sys
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps, ImageStat
 
 KINDS = ['normal', 'zoomed', 'aspect-4-3', 'aspect-1-1', 'regular-500x', 'exit', 'settings', 'linear-midpoint', 'smooth-midpoint', 'spyglass', 'replay']
 
@@ -20,6 +20,12 @@ def verify(path, kind):
     blank = max(image.getpixel((width // 2, height // 2))) <= 3 if kind == 'regular-500x' else colors < 8
     if blank:
         raise AssertionError(f'{kind}: capture is blank')
+    if kind == 'regular-500x':
+        # One flat block fills the view, so the hotbar is the only thing that can make the bottom differ from the top.
+        strip = (width // 3, 0, width * 2 // 3, height // 20)
+        top_edge, bottom_edge = (ImageStat.Stat(part.crop(strip)).mean for part in (image, ImageOps.flip(image)))
+        if max(abs(a - b) for a, b in zip(top_edge, bottom_edge)) > 12:
+            raise AssertionError(f'{kind}: the hotbar is still showing')
     def black(x, y):
         return max(image.getpixel((x, y))) <= 3
     left = next((x for x in range(width // 2) if not black(x, height // 2)), width // 2)

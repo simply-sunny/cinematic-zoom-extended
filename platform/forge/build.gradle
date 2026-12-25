@@ -47,6 +47,12 @@ def adapter = tasks.register('generateAdapter', Sync) {
                 code=code.replace('private boolean scroll(InputEvent.MouseScrollingEvent event)', 'private void hands(RenderHandEvent event) { if (ZoomManager.shouldHideHands()) event.setCanceled(true); }\n    private void scroll(InputEvent.MouseScrollingEvent event)')
                 code=code.replace('return Minecraft.getInstance().screen==null && ZoomManager.onWheel(ZoomMath.wheel(event.getDeltaX(),event.getDeltaY()));','if (Minecraft.getInstance().screen==null && ZoomManager.onWheel(ZoomMath.wheel(event.getDeltaX(),event.getDeltaY()))) event.setCanceled(true);')
             }
+            // Forge 61 draws the hotbar, hearts and XP as their own layers, so GuiMixin never sees them.
+            if (mcTarget == '1.21.11') {
+                def draw = 'net.minecraftforge.client.gui.overlay.ForgeLayeredDraw.'
+                def conditions = ['SPECTATOR_HOTBAR','ITEM_HOTBAR','HEALTH_BAR','VEHICLE_HEALTH','BACKGROUND','EXPERIENCE_LEVEL','CONTEXTUAL_INFO','SELECTED_ITEM_NAME','SPECTATOR_ACTION'].collect { "        event.getLayeredDraw().addConditionTo(${draw}HOTBAR_AND_DECOS, ${draw}${it}, () -> !ZoomManager.shouldHideHud());\n" }.join()
+                code = code.replace('        event.getLayeredDraw().add(', conditions + '        event.getLayeredDraw().add(')
+            }
             if (mcTarget.startsWith('26.')) {
                 code=code.replace('GuiGraphics','GuiGraphicsExtractor').replace('drawCenteredString','centeredText').replace('drawString','text')
                 code=code.replace('void render(', 'void extractRenderState(').replace('super.render(', 'super.extractRenderState(')
