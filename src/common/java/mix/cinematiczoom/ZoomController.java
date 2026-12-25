@@ -8,7 +8,7 @@ public final class ZoomController {
     private final LongSupplier clock;
     private final BarAnimator bars;
     private ZoomMode activeMode = ZoomMode.NONE, lastActiveMode = ZoomMode.CINEMATIC;
-    private double current = 1, target = 1, held = 3, start = 1;
+    private Zoom current = Zoom.NONE, target = Zoom.NONE, held = new Zoom(3), start = Zoom.NONE;
     private long started;
     private int duration;
     private ZoomCurve curve = ZoomCurve.LINEAR;
@@ -17,7 +17,7 @@ public final class ZoomController {
     private int width = 1920, height = 1080;
     private double baseFov = 70;
     private String snapKey = "";
-    private List<Float> cachedSnaps = List.of();
+    private List<Zoom> cachedSnaps = List.of();
     private String geometryProfile;
     private int geometryWidth, geometryHeight;
     private float geometryLegacyPercent;
@@ -41,7 +41,7 @@ public final class ZoomController {
         }
         activeMode = mode;
         if (mode.isActive()) lastActiveMode = mode;
-        transition(mode.isActive() ? held : 1);
+        transition(mode.isActive() ? held : Zoom.NONE);
         if (mode == ZoomMode.REGULAR) {
             bars.reset(); // Regular zoom has no cinematic overlay, including mode switches.
         } else if (previous != mode) {
@@ -52,17 +52,16 @@ public final class ZoomController {
         geometry = bars.value();
     }
 
-    private double bounded(double value) {
+    private Zoom bounded(double times) {
         ZoomConfig cfg = ZoomConfig.INSTANCE;
-        return ZoomMath.finiteClamp(value, 1.0 / cfg.maxZoomMultiplier,
-                Math.min(500, 1.0 / cfg.minZoomMultiplier), 1);
+        return new Zoom(ZoomMath.finiteClamp(times, cfg.widest().times(), cfg.closest().times(), 1));
     }
 
-    private void transition(double next) {
-        if (next == target) return;
+    private void transition(Zoom next) {
+        if (next.equals(target)) return;
         updateFrame();
         start = current; target = next; started = clock.getAsLong();
-        boolean in = next > current;
+        boolean in = next.times() > current.times();
         ZoomConfig cfg = ZoomConfig.INSTANCE;
         if (lastActiveMode == ZoomMode.REGULAR) {
             duration = in ? cfg.regularZoomInMs : cfg.regularZoomOutMs;
@@ -77,7 +76,7 @@ public final class ZoomController {
 
     public void updateFrame() {
         double progress = duration <= 0 ? 1 : Math.max(0, Math.min(1, (clock.getAsLong()-started)/(duration*1_000_000.0)));
-        current = progress >= 1 ? target : start + (target-start)*curve.apply(progress);
+        current = progress >= 1 ? target : new Zoom(start.times() + (target.times()-start.times())*curve.apply(progress));
         geometry = bars.value();
     }
 
@@ -135,26 +134,27 @@ public final class ZoomController {
     public boolean onWheel(double vertical) {
         ZoomConfig cfg = ZoomConfig.INSTANCE;
         if (!wheelZooms() || !Double.isFinite(vertical) || vertical == 0) return false;
-        double previousHeld = held;
+        Zoom previousHeld = held;
+        double times = held.times();
         String raw = activeMode == ZoomMode.REGULAR ? cfg.regularSnapPoints : cfg.cinematicSnapPoints;
         String key = raw + "/" + baseFov + "/" + cfg.minZoomMultiplier + "/" + cfg.maxZoomMultiplier + "/" + cfg.fovMode;
         if (!key.equals(snapKey)) {
-            cachedSnaps = ZoomSnapPoints.parse(raw,baseFov,cfg.minZoomMultiplier,cfg.maxZoomMultiplier,cfg.fovMode);
+            cachedSnaps = ZoomSnapPoints.parse(raw,baseFov,cfg.widest(),cfg.closest(),cfg.fovMode);
             snapKey = key;
         }
         boolean magnetize = activeMode == ZoomMode.REGULAR ? cfg.regularMagnetize : cfg.cinematicMagnetize;
         if (magnetize && !cachedSnaps.isEmpty()) {
-            held = 1.0 / ZoomSnapPoints.stepBetweenSnaps((float)(1/held),cachedSnaps,vertical);
+            times = ZoomSnapPoints.stepBetweenSnaps(held,cachedSnaps,vertical).times();
         } else if (cfg.discreteScroll) {
             double step = Math.max(.1,cfg.discreteScrollStep), notches = Math.max(1,Math.min(10000,Math.round(Math.abs(vertical))));
-            held = (vertical > 0 ? Math.floor(held/step+1e-4)+notches : Math.ceil(held/step-1e-4)-notches)*step;
+            times = (vertical > 0 ? Math.floor(times/step+1e-4)+notches : Math.ceil(times/step-1e-4)-notches)*step;
         } else if (cfg.logarithmicScroll) {
-            held *= Math.exp(Math.max(-20,Math.min(20,vertical*cfg.wheelStep*3)));
+            times *= Math.exp(Math.max(-20,Math.min(20,vertical*cfg.wheelStep*3)));
         } else {
-            held = 1 / ZoomMath.finiteClamp(1/held-vertical*cfg.wheelStep,cfg.minZoomMultiplier,cfg.maxZoomMultiplier,1);
+            times = Zoom.ofFovScale(ZoomMath.finiteClamp(held.fovScale()-vertical*cfg.wheelStep,cfg.minZoomMultiplier,cfg.maxZoomMultiplier,1)).times();
         }
-        held = bounded(held);
-        if (held != previousHeld) readoutShownAt = clock.getAsLong();
+        held = bounded(times);
+        if (!held.equals(previousHeld)) readoutShownAt = clock.getAsLong();
         transition(held);
         return true;
     }
@@ -176,23 +176,23 @@ public final class ZoomController {
     public void reset() {
         readoutShownAt = Long.MIN_VALUE / 2;
         activeMode = ZoomMode.NONE; lastActiveMode = ZoomMode.CINEMATIC;
-        current = target = start = 1; duration = 0; started = clock.getAsLong();
+        current = target = start = Zoom.NONE; duration = 0; started = clock.getAsLong();
         bars.reset(); geometry = BarGeometry.NONE; baseFov = 70; snapKey = "";
     }
     /** The magnification the zoom is heading for. */
-    public double heldMagnification() { return held; }
-    public double currentMultiplier() { return 1/current; }
-    public double magnification() { return current; }
+    public Zoom held() { return held; }
+    public Zoom current() { return current; }
+    public double magnification() { return current.times(); }
     /** The profile of the zoom on screen, or of the last one while it eases out. */
     public ZoomMode lastActiveMode() { return lastActiveMode; }
     public void setBaseFov(double fov) { if (Double.isFinite(fov) && fov>0 && fov<180) baseFov=fov; }
     public double getBaseFov() { return baseFov; }
     public float currentBarsPercent() { return (float)(geometry.top()*100); }
-    public boolean isActive() { return activeMode.isActive() || current != 1 || geometry.visible(); }
+    public boolean isActive() { return activeMode.isActive() || !current.equals(Zoom.NONE) || geometry.visible(); }
     public double getSensitivityMultiplier() {
         ZoomConfig cfg=ZoomConfig.INSTANCE;
         boolean scale=lastActiveMode==ZoomMode.REGULAR ? cfg.regularScaleSensitivity : cfg.cinematicScaleSensitivity;
-        return isActive() && scale ? Math.min(1,1/current) : 1;
+        return isActive() && scale ? Math.min(1,current.fovScale()) : 1;
     }
     public boolean shouldRemoveBobbing() {
         ZoomConfig cfg=ZoomConfig.INSTANCE;

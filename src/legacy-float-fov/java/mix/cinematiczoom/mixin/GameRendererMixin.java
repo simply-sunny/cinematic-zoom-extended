@@ -36,9 +36,9 @@ public class GameRendererMixin {
 
         float fov = original.call(camera, tickDelta, changingFov);
         ZoomManager.setBaseFov(fov);
-        double mul = ZoomManager.getCurrentFovMul();
-        if (mul == 1.0) return fov;
-        float zoomed = (float) mix.cinematiczoom.ZoomMath.fov(fov, mul, mix.cinematiczoom.ZoomConfig.INSTANCE.fovMode);
+        mix.cinematiczoom.Zoom zoom = ZoomManager.currentZoom();
+        if (zoom.equals(mix.cinematiczoom.Zoom.NONE)) return fov;
+        float zoomed = (float) mix.cinematiczoom.ZoomMath.fov(fov, zoom, mix.cinematiczoom.ZoomConfig.INSTANCE.fovMode);
         return Math.min(zoomed, 175.0f);
     }
 }

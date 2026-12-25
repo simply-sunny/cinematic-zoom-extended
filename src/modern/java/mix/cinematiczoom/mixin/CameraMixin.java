@@ -1,6 +1,7 @@
 package mix.cinematiczoom.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import mix.cinematiczoom.Zoom;
 import mix.cinematiczoom.ZoomConfig;
 import mix.cinematiczoom.ZoomManager;
 import mix.cinematiczoom.ZoomMath;
@@ -19,9 +20,9 @@ public class CameraMixin {
         ZoomManager.frameUpdate();
 
         ZoomManager.setBaseFov(fov);
-        double mul = ZoomManager.getCurrentFovMul();
-        if (mul == 1.0) return fov;
-        float zoomed = (float) ZoomMath.fov(fov, mul, ZoomConfig.INSTANCE.fovMode);
+        Zoom zoom = ZoomManager.currentZoom();
+        if (zoom.equals(Zoom.NONE)) return fov;
+        float zoomed = (float) ZoomMath.fov(fov, zoom, ZoomConfig.INSTANCE.fovMode);
         return Math.min(zoomed, 175.0f);
     }
 }

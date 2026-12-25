@@ -46,7 +46,7 @@ public final class CinematicZoomClient {
     }
     private void fov(ViewportEvent.ComputeFov event) {
         ZoomManager.frameUpdate(); ZoomManager.setBaseFov(event.getFOV());
-        event.setFOV(ZoomMath.fov(event.getFOV(),ZoomManager.getCurrentFovMul(),ZoomConfig.INSTANCE.fovMode));
+        event.setFOV(ZoomMath.fov(event.getFOV(),ZoomManager.currentZoom(),ZoomConfig.INSTANCE.fovMode));
     }
     private void scroll(InputEvent.MouseScrollingEvent event) {
         if(Minecraft.getInstance().screen==null && ZoomManager.onWheel(event.getScrollDelta())) event.setCanceled(true);

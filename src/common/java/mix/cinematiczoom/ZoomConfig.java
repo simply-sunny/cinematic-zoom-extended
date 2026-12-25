@@ -142,7 +142,7 @@ public final class ZoomConfig {
                     if (!Double.isFinite(json.get(name).getAsDouble())) json.remove(name);
                 } catch (RuntimeException invalid) { json.remove(name); }
             }
-            for (String name : new String[]{"hideHudDuringZoom","enableCinematicCamera","toggleMode"}) {
+            for (String name : new String[]{"showZoomPercentage","hideHudDuringZoom","enableCinematicCamera","toggleMode"}) {
                 if (json.has(name) && (!json.get(name).isJsonPrimitive() || !json.getAsJsonPrimitive(name).isBoolean())) json.remove(name);
             }
             // Validate each field independently so one bad option does not discard other preferences.
@@ -334,8 +334,8 @@ public final class ZoomConfig {
         maxZoomMultiplier = allowUltrawide ? 2.0f : 1.0f;
         minZoomMultiplier = Math.max(ZoomMath.MIN_MULTIPLIER, Math.min(maxZoomMultiplier, minZoomMultiplier));
 
-        float minStarting = 1.0f / maxZoomMultiplier;
-        float maxStarting = 1.0f / minZoomMultiplier;
+        float minStarting = (float) widest().times();
+        float maxStarting = (float) closest().times();
 
         cinematicStartingZoom = Math.max(minStarting, Math.min(maxStarting, cinematicStartingZoom));
         regularStartingZoom = Math.max(minStarting, Math.min(maxStarting, regularStartingZoom));
@@ -344,6 +344,10 @@ public final class ZoomConfig {
         wheelStep = Math.max(0.01f, Math.min(0.25f, wheelStep));
         barAdjustStep = Math.max(0.1f, Math.min(10.0f, barAdjustStep));
     }
+
+    public Zoom widest() { return Zoom.ofFovScale(maxZoomMultiplier); }
+
+    public Zoom closest() { return new Zoom(Math.min(ZoomMath.MAX_MAGNIFICATION, 1.0 / minZoomMultiplier)); }
 
     public ZoomConfig copy() {
         ZoomConfig copy = new ZoomConfig();

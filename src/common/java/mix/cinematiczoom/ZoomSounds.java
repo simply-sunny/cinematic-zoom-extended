@@ -15,10 +15,10 @@ public final class ZoomSounds {
     }
 
     /** The pitch of the tick for a wheel step from one magnification to another, or 0 for none. */
-    public static float wheelTick(double before, double after, long nowNanos) {
-        if (!ZoomConfig.INSTANCE.wheelTicks || before == after || nowNanos - lastTick < TICK_GAP_NANOS) return 0;
+    public static float wheelTick(Zoom before, Zoom after, long nowNanos) {
+        if (!ZoomConfig.INSTANCE.wheelTicks || before.equals(after) || nowNanos - lastTick < TICK_GAP_NANOS) return 0;
         lastTick = nowNanos;
-        return after > before ? TICK_IN_PITCH : TICK_OUT_PITCH;
+        return after.times() > before.times() ? TICK_IN_PITCH : TICK_OUT_PITCH;
     }
 
     /**

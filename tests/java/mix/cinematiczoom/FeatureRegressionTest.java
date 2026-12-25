@@ -43,11 +43,11 @@ public final class FeatureRegressionTest {
         bars.target(cinema,200,BarAnimationMode.INSTANT); check(bars.value().equals(cinema),"instant");
         bars.target(BarGeometry.NONE,0,BarAnimationMode.SMOOTH); check(!bars.value().visible(),"zero duration");
         for(double zoom:new double[]{.5,1,3,10,30,100,250,499,500}) for(double fov:new double[]{30,70,110,170}) {
-            double actual=ZoomMath.fov(fov,1/zoom,FovMode.ACCURATE);
+            double actual=ZoomMath.fov(fov,new Zoom(zoom),FovMode.ACCURATE);
             check(Double.isFinite(actual) && actual>0 && actual<=175,"finite extreme FOV");
-            if(actual<175) near(ZoomMath.multiplierForFov(fov,actual,FovMode.ACCURATE),Math.max(ZoomMath.MIN_MULTIPLIER,1/zoom));
+            if(actual<175) near(ZoomMath.zoomForFov(fov,actual,FovMode.ACCURATE).fovScale(),Math.max(ZoomMath.MIN_MULTIPLIER,1/zoom));
         }
-        near(ZoomMath.fov(70,.25,FovMode.LEGACY),17.5);
+        near(ZoomMath.fov(70,new Zoom(4),FovMode.LEGACY),17.5);
         defaults();
         CFG.regularStartingZoom=10; CFG.regularZoomInMs=200; CFG.regularZoomOutMs=400;
         CFG.regularZoomInCurve=CFG.regularZoomOutCurve=ZoomCurve.LINEAR;
@@ -90,8 +90,8 @@ public final class FeatureRegressionTest {
         zoom.update(ZoomMode.REGULAR); check(zoom.readoutAlpha()==0,"regular readout has its own switch");
         zoom.update(ZoomMode.NONE); zoom.update(ZoomMode.CINEMATIC); check(zoom.readoutAlpha()==255,"cinematic readout ignores the regular switch");
         zoom.update(ZoomMode.NONE); CFG.regularShowZoomLevel=true;
-        check(ZoomMath.readout(8.91,"{zoom}x").equals("8.9x") && ZoomMath.readout(0.5,"{zoom}x").equals("0.5x") && ZoomMath.readout(12.4,"{zoom}x").equals("12x")
-                && ZoomMath.readout(9.97,"{zoom}x").equals("10x") && ZoomMath.readout(3,"x{zoom}").equals("x3") && ZoomMath.readout(8.91,"{zoom}%").equals("891%"),"readout format");
+        check(ZoomMath.readout(new Zoom(8.91),"{zoom}x").equals("8.9x") && ZoomMath.readout(new Zoom(0.5),"{zoom}x").equals("0.5x") && ZoomMath.readout(new Zoom(12.4),"{zoom}x").equals("12x")
+                && ZoomMath.readout(new Zoom(9.97),"{zoom}x").equals("10x") && ZoomMath.readout(new Zoom(3),"x{zoom}").equals("x3") && ZoomMath.readout(new Zoom(8.91),"{zoom}%").equals("891%"),"readout format");
         CFG.readoutFormat="no token"; CFG.clamp(); check(CFG.readoutFormat.equals("{zoom}x"),"format without {zoom} falls back");
         check(BarGeometry.readoutY(0,240,9,172)==172,"no bar: readout above the hotbar");
         check(BarGeometry.readoutY(36,240,9,172)==218,"readout centred in a thick bar");

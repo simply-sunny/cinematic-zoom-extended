@@ -2,106 +2,74 @@ package mix.cinematiczoom;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public final class ZoomSnapPoints {
+    // Closer together than this, two zooms are the same one.
+    private static final double SAME = 1e-6;
+
     private ZoomSnapPoints() {
     }
 
-    public static List<Float> parse(String raw, double baseFov, float minMul, float maxMul) {
-        return parse(raw, baseFov, minMul, maxMul, FovMode.LEGACY);
-    }
-
-    public static List<Float> parse(String raw, double baseFov, float minMul, float maxMul, FovMode mode) {
+    /** The snap points between the two limits, widest first. */
+    public static List<Zoom> parse(String raw, double baseFov, Zoom widest, Zoom closest, FovMode mode) {
         if (raw == null || raw.trim().isEmpty()) {
             return Collections.emptyList();
         }
-        String[] parts = raw.split(",");
-        List<Float> list = new ArrayList<>();
-        for (String part : parts) {
+        List<Zoom> list = new ArrayList<>();
+        for (String part : raw.split(",")) {
             String token = part.trim().toLowerCase();
             if (token.isEmpty()) continue;
             try {
-                float val;
+                double val;
                 boolean isFov;
                 if (token.endsWith("fov")) {
-                    val = Float.parseFloat(token.substring(0, token.length() - 3).trim());
+                    val = number(token, 3);
                     isFov = true;
                 } else if (token.endsWith("deg") || token.endsWith("°")) {
-                    int cut = token.endsWith("deg") ? 3 : 1;
-                    val = Float.parseFloat(token.substring(0, token.length() - cut).trim());
+                    val = number(token, token.endsWith("deg") ? 3 : 1);
                     isFov = true;
                 } else if (token.endsWith("x")) {
-                    val = Float.parseFloat(token.substring(0, token.length() - 1).trim());
+                    val = number(token, 1);
                     isFov = false;
                 } else if (token.endsWith("f")) {
-                    val = Float.parseFloat(token.substring(0, token.length() - 1).trim());
+                    val = number(token, 1);
                     isFov = true;
                 } else {
-                    val = Float.parseFloat(token);
-                    isFov = (val >= 20.0f);
+                    val = number(token, 0);
+                    isFov = val >= 20;
                 }
-                if (!Float.isFinite(val) || val <= 0f || (isFov && val >= 180)) continue;
+                if (!Double.isFinite(val) || val <= 0 || (isFov && val >= 180)) continue;
 
-                float mul = isFov ? (float) ZoomMath.multiplierForFov(baseFov, val, mode) : (1.0f / val);
-                if (mul >= minMul - 1e-8f && mul <= maxMul + 1e-8f) {
-                    mul = Math.max(minMul, Math.min(maxMul, mul));
-                    if (!list.contains(mul)) {
-                        list.add(mul);
-                    }
-                }
+                Zoom zoom = isFov ? ZoomMath.zoomForFov(baseFov, val, mode) : new Zoom(val);
+                if (closer(widest, zoom) || closer(zoom, closest)) continue;
+                zoom = new Zoom(Math.max(widest.times(), Math.min(closest.times(), zoom.times())));
+                if (!list.contains(zoom)) list.add(zoom);
             } catch (NumberFormatException ignored) {
             }
         }
-        Collections.sort(list);
+        list.sort(Comparator.comparingDouble(Zoom::times));
         return list;
     }
 
-    public static float stepBetweenSnaps(float current, List<Float> snaps, double vertical) {
-        if (vertical == 0.0 || Double.isNaN(vertical)) return current;
-        if (snaps == null || snaps.isEmpty()) {
-            return current;
-        }
+    private static double number(String token, int suffix) {
+        return Double.parseDouble(token.substring(0, token.length() - suffix).trim());
+    }
 
-        int notches = (int) Math.min(snaps.size(), Math.round(Math.abs(vertical)));
-        if (notches < 1) notches = 1;
+    public static Zoom stepBetweenSnaps(Zoom current, List<Zoom> snaps, double vertical) {
+        if (vertical == 0.0 || Double.isNaN(vertical) || snaps.isEmpty()) return current;
 
-        float result = current;
+        long notches = Math.max(1, Math.min(snaps.size(), Math.round(Math.abs(vertical))));
+        Zoom result = current;
         for (int i = 0; i < notches; i++) {
-            if (vertical > 0) {
-                // Zooming in (smaller multiplier)
-                Float nextSmaller = null;
-                for (float s : snaps) {
-                    if (s < result - 1e-8f) {
-                        if (nextSmaller == null || s > nextSmaller) {
-                            nextSmaller = s;
-                        }
-                    }
-                }
-                if (nextSmaller != null) {
-                    result = nextSmaller;
-                } else {
-                    result = snaps.get(0);
-                    break;
-                }
-            } else {
-                // Zooming out (larger multiplier)
-                Float nextLarger = null;
-                for (float s : snaps) {
-                    if (s > result + 1e-8f) {
-                        if (nextLarger == null || s < nextLarger) {
-                            nextLarger = s;
-                        }
-                    }
-                }
-                if (nextLarger != null) {
-                    result = nextLarger;
-                } else {
-                    result = snaps.get(snaps.size() - 1);
-                    break;
-                }
-            }
+            Zoom from = result;
+            result = vertical > 0
+                    ? snaps.stream().filter(snap -> closer(snap, from)).findFirst().orElse(snaps.get(snaps.size() - 1))
+                    : snaps.stream().filter(snap -> closer(from, snap)).reduce((a, b) -> b).orElse(snaps.get(0));
         }
         return result;
     }
+
+    private static boolean closer(Zoom a, Zoom b) { return a.times() > b.times() * (1 + SAME); }
 }

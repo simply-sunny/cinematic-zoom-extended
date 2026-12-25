@@ -25,7 +25,7 @@ public final class ZoomManager {
 
     public static void tick(Minecraft client, KeyMapping cinematicKey, KeyMapping regularKey,
                             KeyMapping increaseBarsKey, KeyMapping decreaseBarsKey, KeyMapping previousAspect, KeyMapping nextAspect) {
-        boolean inWorld = client.level != null && client.player != null;
+        boolean inWorld = client.level != null && client.player != null && !ZoomSite.isOff();
         boolean canInteract = inWorld
                 && client.screen == null
                 && client.isWindowActive();
@@ -104,8 +104,8 @@ public final class ZoomManager {
         }
     }
 
-    public static double getCurrentFovMul() {
-        return ZOOM.currentMultiplier();
+    public static Zoom currentZoom() {
+        return ZOOM.current();
     }
 
     public static boolean isCinematicActive() {
@@ -171,9 +171,9 @@ public final class ZoomManager {
 
 
     public static boolean onWheel(double vertical) {
-        double before = ZOOM.heldMagnification();
+        Zoom before = ZOOM.held();
         boolean consumed = ZOOM.onWheel(vertical);
-        float pitch = ZoomSounds.wheelTick(before, ZOOM.heldMagnification(), System.nanoTime());
+        float pitch = ZoomSounds.wheelTick(before, ZOOM.held(), System.nanoTime());
         if (pitch > 0) ZoomAudio.click(pitch, ZoomSounds.TICK_VOLUME);
         return consumed;
     }
@@ -197,6 +197,6 @@ public final class ZoomManager {
         }
         int alpha = ZOOM.readoutAlpha();
         // Text drawn nearly transparent comes out opaque on older versions, so skip the faint end.
-        if (alpha > 8) context.centeredText(Minecraft.getInstance().font, ZOOM.readoutText(), width / 2, height - 68, (alpha << 24) | 0xFFFFFF);
+        if (alpha > 8) context.centeredText(Minecraft.getInstance().font, ZOOM.readoutText(), width / 2, BarGeometry.readoutY(ZOOM.readoutBarBottom() * height, height, 9, height - 68), (alpha << 24) | 0xFFFFFF);
     }
 }

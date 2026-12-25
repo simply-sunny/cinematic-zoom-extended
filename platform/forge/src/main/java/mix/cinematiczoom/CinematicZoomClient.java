@@ -42,7 +42,7 @@ public final class CinematicZoomClient {
     }
     private void fov(ViewportEvent.ComputeFov event) {
         ZoomManager.frameUpdate();ZoomManager.setBaseFov(event.getFOV());
-        event.setFOV((float)ZoomMath.fov(event.getFOV(),ZoomManager.getCurrentFovMul(),ZoomConfig.INSTANCE.fovMode));
+        event.setFOV((float)ZoomMath.fov(event.getFOV(),ZoomManager.currentZoom(),ZoomConfig.INSTANCE.fovMode));
     }
     private boolean scroll(InputEvent.MouseScrollingEvent event) {
         return Minecraft.getInstance().screen==null && ZoomManager.onWheel(ZoomMath.wheel(event.getDeltaX(),event.getDeltaY()));

@@ -80,12 +80,12 @@ public final class ZoomRegressionTest {
             regular.down = true;
             tick();
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 6);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 6);
             regular.down = false;
             cinematic.down = true;
             tick();
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 6);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 6);
             require(ZoomManager.shouldHideHud(), "cinematic profile did not hide HUD");
         });
         run("hold zoom stops when a screen opens", () -> {
@@ -115,7 +115,7 @@ public final class ZoomRegressionTest {
             client.player.useItem = new ItemStack(Items.SPYGLASS);
             tick();
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 3);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 3);
             require(!ZoomManager.shouldHideHud(), "spyglass did not use the regular profile");
             CFG.spyglassZoom = SpyglassZoom.CINEMATIC;
             tick();
@@ -346,6 +346,8 @@ public final class ZoomRegressionTest {
             require(!CFG.cinematicShowZoomLevel && !CFG.regularShowZoomLevel, "the old setting was lost");
             load("{\"showZoomPercentage\":false,\"cinematicShowZoomLevel\":true,\"regularShowZoomLevel\":true}");
             require(CFG.cinematicShowZoomLevel && CFG.regularShowZoomLevel, "the old name overrode the new ones");
+            load("{\"showZoomPercentage\":[],\"cinematicBarsPercent\":20}");
+            near(CFG.cinematicBarsPercent, 20);
             CFG.cinematicShowZoomLevel = true; CFG.regularShowZoomLevel = true;
         });
         run("discrete wheel steps forward and back", () -> {
@@ -353,13 +355,13 @@ public final class ZoomRegressionTest {
             regular.down = true;
             tick();
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 3);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 3);
             require(ZoomManager.onWheel(1), "active wheel event was not consumed");
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.25);
+            near(ZoomManager.currentZoom().fovScale(), 0.25);
             ZoomManager.onWheel(-1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 3);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 3);
         });
         run("discrete wheel snaps off-grid zoom and respects limits", () -> {
             CFG.discreteScroll = true;
@@ -368,16 +370,16 @@ public final class ZoomRegressionTest {
             tick();
             ZoomManager.onWheel(1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.25);
+            near(ZoomManager.currentZoom().fovScale(), 0.25);
             ZoomManager.onWheel(-1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 3);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 3);
             ZoomManager.onWheel(100);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 30);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 30);
             ZoomManager.onWheel(-100);
             settle();
-            near(ZoomManager.getCurrentFovMul(), CFG.maxZoomMultiplier);
+            near(ZoomManager.currentZoom().fovScale(), CFG.maxZoomMultiplier);
         });
         run("zero and disabled wheel events are not consumed", () -> {
             regular.down = true;
@@ -386,17 +388,17 @@ public final class ZoomRegressionTest {
             CFG.mouseWheelEnabled = false;
             require(!ZoomManager.onWheel(1), "disabled wheel event was consumed");
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 3);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 3);
         });
         run("wheel respects both zoom boundaries", () -> {
             regular.down = true;
             tick();
             ZoomManager.onWheel(100);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 30);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 30);
             ZoomManager.onWheel(-100);
             settle();
-            near(ZoomManager.getCurrentFovMul(), CFG.maxZoomMultiplier);
+            near(ZoomManager.currentZoom().fovScale(), CFG.maxZoomMultiplier);
             regular.down = false;
             tick();
             require(!ZoomManager.onWheel(1), "inactive wheel event was consumed");
@@ -407,10 +409,10 @@ public final class ZoomRegressionTest {
             regular.down = true;
             tick();
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 3);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 3);
             ZoomManager.onWheel(-100);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 2.0);
+            near(ZoomManager.currentZoom().fovScale(), 2.0);
             require(ZoomManager.isZoomActive(), "ultrawide zoom should remain active");
             near(ZoomManager.getSensitivityMultiplier(), 1.0);
             CFG.allowUltrawide = false;
@@ -424,7 +426,7 @@ public final class ZoomRegressionTest {
             settle();
             ZoomManager.onWheel(-100);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0);
+            near(ZoomManager.currentZoom().fovScale(), 1.0);
         });
         run("hands and hud reappear instantly on release without waiting for animation", () -> {
             CFG.cinematicHideHud = true;
@@ -451,23 +453,23 @@ public final class ZoomRegressionTest {
             cinematic.down = true;
             tick();
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.5);
+            near(ZoomManager.currentZoom().fovScale(), 0.5);
 
             ZoomManager.onWheel(1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.25);
+            near(ZoomManager.currentZoom().fovScale(), 0.25);
 
             ZoomManager.onWheel(1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.125);
+            near(ZoomManager.currentZoom().fovScale(), 0.125);
 
             ZoomManager.onWheel(-1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.25);
+            near(ZoomManager.currentZoom().fovScale(), 0.25);
 
             ZoomManager.onWheel(-1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.5);
+            near(ZoomManager.currentZoom().fovScale(), 0.5);
 
             CFG.cinematicMagnetize = false;
             CFG.cinematicSnapPoints = "";
@@ -479,11 +481,11 @@ public final class ZoomRegressionTest {
             cinematic.down = true;
             tick();
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.5);
+            near(ZoomManager.currentZoom().fovScale(), 0.5);
 
             ZoomManager.onWheel(1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.5 - CFG.wheelStep);
+            near(ZoomManager.currentZoom().fovScale(), 0.5 - CFG.wheelStep);
 
             CFG.cinematicSnapPoints = "";
         });
@@ -501,21 +503,21 @@ public final class ZoomRegressionTest {
             // 14fov -> 14 FOV (0.2 mul, 5x)
             ZoomManager.onWheel(1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.5); // 35 FOV
+            near(ZoomManager.currentZoom().fovScale(), 0.5); // 35 FOV
 
             ZoomManager.onWheel(1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.2); // 14 FOV
+            near(ZoomManager.currentZoom().fovScale(), 0.2); // 14 FOV
 
             ZoomManager.onWheel(-1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 0.5); // back to 35 FOV
+            near(ZoomManager.currentZoom().fovScale(), 0.5); // back to 35 FOV
 
             CFG.regularMagnetize = false;
             CFG.regularSnapPoints = "";
-            require(ZoomSnapPoints.stepBetweenSnaps(0.5f, java.util.List.of(0.2f, 0.5f), 0.0) == 0.5f,
+            require(ZoomSnapPoints.stepBetweenSnaps(new Zoom(2), java.util.List.of(new Zoom(2), new Zoom(5)), 0.0).equals(new Zoom(2)),
                     "zero vertical should not step snaps");
-            require(ZoomSnapPoints.stepBetweenSnaps(0.5f, java.util.List.of(0.2f, 0.5f), Double.NaN) == 0.5f,
+            require(ZoomSnapPoints.stepBetweenSnaps(new Zoom(2), java.util.List.of(new Zoom(2), new Zoom(5)), Double.NaN).equals(new Zoom(2)),
                     "NaN vertical should not step snaps");
         });
         run("default settings have hide hands on and regular hide hud and hands on", () -> {
@@ -737,7 +739,7 @@ public final class ZoomRegressionTest {
             cinematic.down = true;
             tick();
             settle();
-            near(ZoomManager.getCurrentFovMul(), 2.0);
+            near(ZoomManager.currentZoom().fovScale(), 2.0);
             require(ZoomManager.isZoomActive(), "ultrawide zoom should be active");
 
             cinematic.down = false;
@@ -756,27 +758,27 @@ public final class ZoomRegressionTest {
             cinematic.down = true;
             tick();
             settle();
-            near(ZoomManager.getCurrentFovMul(), 2.0);
+            near(ZoomManager.currentZoom().fovScale(), 2.0);
 
             ZoomManager.onWheel(1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0);
+            near(ZoomManager.currentZoom().fovScale(), 1.0);
 
             ZoomManager.onWheel(1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0 / 1.5);
+            near(ZoomManager.currentZoom().fovScale(), 1.0 / 1.5);
 
             ZoomManager.onWheel(-1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 1.0);
+            near(ZoomManager.currentZoom().fovScale(), 1.0);
 
             ZoomManager.onWheel(-1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 2.0);
+            near(ZoomManager.currentZoom().fovScale(), 2.0);
 
             ZoomManager.onWheel(-1);
             settle();
-            near(ZoomManager.getCurrentFovMul(), 2.0);
+            near(ZoomManager.currentZoom().fovScale(), 2.0);
         });
         run("legacy baseZoomMultiplier config migration", () -> {
             load("{\"baseZoomMultiplier\":0.33}");

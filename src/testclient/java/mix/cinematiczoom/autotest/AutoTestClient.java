@@ -524,7 +524,7 @@ public final class AutoTestClient {
         if (ticks == 100) {
             if (featureIndex < 2 && !cfg.aspectRatio.equals(featureIndex == 0 ? "4:3" : "1:1")) throw new IllegalStateException("profile key did not cycle exactly once");
             if (featureIndex == 2) {
-                double multiplier = ((Number)callStatic("mix.cinematiczoom.ZoomManager", "getCurrentFovMul")).doubleValue();
+                double multiplier = ((mix.cinematiczoom.Zoom) callStatic("mix.cinematiczoom.ZoomManager", "currentZoom")).fovScale();
                 if (Math.abs(multiplier - .002) > .000001) throw new IllegalStateException("500x was not reached: " + multiplier);
             }
             if (featureIndex == 4 && currentScreen(client) == null) throw new IllegalStateException("configuration screen did not open");
@@ -536,7 +536,7 @@ public final class AutoTestClient {
             }
             if (featureIndex == REPLAY) {
                 double base = ((Number) callStatic("mix.cinematiczoom.ZoomManager", "getBaseFov")).doubleValue();
-                double multiplier = ((Number) callStatic("mix.cinematiczoom.ZoomManager", "getCurrentFovMul")).doubleValue();
+                double multiplier = ((mix.cinematiczoom.Zoom) callStatic("mix.cinematiczoom.ZoomManager", "currentZoom")).fovScale();
                 if (Math.abs(base - REPLAY_FOV) > .001) throw new IllegalStateException("zoom did not see the replay FOV: " + base);
                 if (multiplier > .5) throw new IllegalStateException("zoom did not apply over the replay FOV: " + multiplier);
             }

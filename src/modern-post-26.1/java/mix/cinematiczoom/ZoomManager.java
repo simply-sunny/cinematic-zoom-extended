@@ -104,8 +104,8 @@ public final class ZoomManager {
         }
     }
 
-    public static double getCurrentFovMul() {
-        return ZOOM.currentMultiplier();
+    public static Zoom currentZoom() {
+        return ZOOM.current();
     }
 
     public static boolean isCinematicActive() {
@@ -197,9 +197,9 @@ public final class ZoomManager {
 
 
     public static boolean onWheel(double vertical) {
-        double before = ZOOM.heldMagnification();
+        Zoom before = ZOOM.held();
         boolean consumed = ZOOM.onWheel(vertical);
-        float pitch = ZoomSounds.wheelTick(before, ZOOM.heldMagnification(), System.nanoTime());
+        float pitch = ZoomSounds.wheelTick(before, ZOOM.held(), System.nanoTime());
         if (pitch > 0) ZoomAudio.click(pitch, ZoomSounds.TICK_VOLUME);
         return consumed;
     }
