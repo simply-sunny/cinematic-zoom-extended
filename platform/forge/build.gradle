@@ -91,3 +91,5 @@ tasks.named('processResources') {
     }
 }
 jar { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+
+apply from: '../../gradle/checks.gradle'

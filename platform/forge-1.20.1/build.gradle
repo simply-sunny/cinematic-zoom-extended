@@ -28,3 +28,5 @@ processResources {
     inputs.property 'version', project.version
     filesMatching('META-INF/mods.toml') { expand modVersion: project.version; filter { line -> legacyNeo ? line.replace('[47.4.28,)', '[47.1.106,)') : line } }
 }
+
+apply from: '../../gradle/checks.gradle'

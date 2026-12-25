@@ -66,3 +66,5 @@ processResources {
 tasks.withType(AbstractArchiveTask).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }
 jar { from('../../LICENSE') }
 apply from: '../client-tests.gradle'
+
+apply from: '../../gradle/checks.gradle'
