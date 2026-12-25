@@ -250,6 +250,8 @@ subprojects {
 	}
 
 	jar {
+		// A build after a test run can keep that run's compiled classes.
+		if (!project.hasProperty('testClient')) exclude 'mix/cinematiczoom/autotest/**'
 		inputs.property 'archivesName', project.base.archivesName
 		from(rootProject.file('LICENSE')) {
 			rename { "${it}_${inputs.properties.archivesName}" }
